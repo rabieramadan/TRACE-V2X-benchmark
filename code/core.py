@@ -14,7 +14,7 @@ import torch.nn.functional as F
 from sklearn.metrics import average_precision_score
 from torch import nn
 
-sys.path.insert(0, os.environ.get("AMIN_DIR", str(Path(__file__).resolve().parent.parent / "amin")))
+sys.path.insert(0, os.environ.get("AMIN_DIR", str(Path(__file__).resolve().parent.parent / "amin_src")))
 from amin.baselines_gnn import GNN  # noqa: E402
 from amin.eval.metrics import best_f1_threshold, evaluate  # noqa: E402
 

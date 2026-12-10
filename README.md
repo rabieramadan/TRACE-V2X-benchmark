@@ -21,9 +21,9 @@ VeReMi NextGen with the AMIN code. Run `bash data/download_data.sh` for sources 
 
 ```bash
 git clone <AMIN repository>  ../AMIN      # GNN layers and metrics come from the amin package
-export AMIN_DIR=../AMIN                    # default: ./amin next to code/
+export AMIN_DIR=../AMIN                    # default: ./amin_src (folder holding the amin package)
 pip install -r ../AMIN/requirements.txt lightgbm
-bash code/runall.sh                        # 4 parallel CPU workers, writes code/out/
+python code/run_all.py                     # 4 parallel CPU workers, writes code/out/ (any OS)
 python code/analyze.py                     # tables -> code/results/
 python code/figs.py                        # figures -> paper/figures/
 ```

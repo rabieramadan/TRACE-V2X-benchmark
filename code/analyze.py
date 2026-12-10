@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import roc_auc_score, roc_curve, average_precision_score
 
-sys.path.insert(0, os.environ.get("AMIN_DIR", str(Path(__file__).resolve().parent.parent / "amin")))
+sys.path.insert(0, os.environ.get("AMIN_DIR", str(Path(__file__).resolve().parent.parent / "amin_src")))
 from amin.eval.metrics import tpr_at_fpr  # noqa
 
 OUT = Path(os.environ.get("TRACE_OUT", str(Path(__file__).resolve().parent / "out")))
