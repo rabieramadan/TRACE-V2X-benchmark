@@ -1,0 +1,189 @@
+\section{Results and Comparisons}
+\label{sec:results}
+In this section, we look at the experimental evaluation of the six detectors under the proposed TRACE protocol.
+
+\subsection{Experimental Environment}
+All experiments ran on a Linux server with an Intel Xeon processor at 2.3\,GHz and 16\,GB of memory, without a GPU, with one CPU thread per training process so that the training times of all models are comparable. We used Python 3.13 for the whole pipeline: pandas and NumPy for parsing the reception logs and building the window tables, SciPy sparse matrices for the two-hop neighborhoods of the graph-context features, PyTorch 2.15 \cite{paszke2019pytorch} for the MLP, GraphSAGE and GAT (implemented directly on edge lists, without a graph library), LightGBM 4 \cite{ke2017lightgbm} for the tree ensembles, scikit-learn \cite{pedregosa2011sklearn} for logistic regression and all metrics, and Matplotlib for the figures. Every run stores its configuration, its validation and test scores and its timing, and fixed seeds, cached window graphs and a single job script were used to manage the entire workflow to maintain reproducibility.
+
+\subsection{Dataset}
+VeReMi-Extension \cite{kamel2020veremiext} was selected because it is the most widely used public benchmark for V2X misbehavior detection, it covers 19 attack types of five kinds (position falsification, speed falsification, behavioral attacks, replay and delay, and DoS, the latter also in Sybil form), and its traces carry realistic sensor noise. We used the 38 high-density runs of the LuST scenario \cite{codeca2017lust}, one run per attack type from 14:00 to 15:00 and one from 15:00 to 16:00, with 30\% of the vehicles acting as attackers in each run, and parsed up to 300 receiver logs per run, which gives 5.68 million receptions. TRACE turns them into 13,898 window graphs and 452,443 labelled node-windows of 130,454 pseudonyms, of which 56.6\% are malicious. The share is above one half because each Sybil attacker contributes many pseudonyms; the two Sybil DoS attacks alone contribute 56.9\% of the malicious node-windows of the cross-hour test set. VeReMi NextGen \cite{hermann2026nextgen} was selected as a second dataset because it uses another city (InTAS, Ingolstadt \cite{lobo2020intas}), a newer simulator, 15 attack types, among them feigned braking, position mirroring, reversed heading and traffic-congestion Sybil, and fixed training, validation and test partitions. Its urban scenario gives 441,677 node-windows (44.4\% malicious) and its highway scenario 115,227 (40.9\%). Table~\ref{tab:data} lists the sizes of every split.
+
+Furthermore, the splitting discipline is the subject of this study, so the leakage that each protocol allows is measured rather than assumed. Under $\Pi_{\mathrm{rand}}$, 80.8\% of the test node-windows belong to a pseudonym that also appears in training; under $\Pi_{\mathrm{chr}}$, only 0.1\% do, because pseudonyms change and vehicles leave the scenario between the first 60\% and the last 20\% of a run; under $\Pi_{\mathrm{pseu}}$ and $\Pi_{\mathrm{hour}}$, none do.
+
+\begin{table}[t]
+\centering
+\caption{Node-windows (malicious share) per split and protocol.}
+\label{tab:data}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Protocol / data & Training & Validation & Test \\
+\midrule
+$\Pi_{\mathrm{rand}}$ (VeReMi-Ext.) & 271,639 (56.6\%) & 90,228 (56.5\%) & 90,576 (56.4\%) \\
+$\Pi_{\mathrm{pseu}}$ (VeReMi-Ext.) & 273,245 (56.3\%) & 89,972 (57.6\%) & 89,226 (56.4\%) \\
+$\Pi_{\mathrm{chr}}$ (VeReMi-Ext.) & 273,403 (56.4\%) & 88,450 (57.4\%) & 90,590 (56.3\%) \\
+$\Pi_{\mathrm{hour}}$ (VeReMi-Ext.) & 228,310 (57.2\%) & 45,397 (56.5\%) & 178,736 (55.8\%) \\
+NextGen urban & 159,699 (46.2\%) & 82,292 (45.7\%) & 199,686 (42.5\%) \\
+NextGen highway & 46,873 (41.1\%) & 20,751 (43.5\%) & 47,603 (39.7\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Performance Metrics and Evaluation}
+The six detectors were chosen because each one stands for a technical direction of the field: logistic regression for linear detectors on plausibility features; the MLP for deep detectors on per-sender records \cite{hsu2021deep, saudagar2023veremi}; LightGBM for the tree ensembles that dominate tabular data \cite{grinsztajn2022tabular}; LightGBM-G for a tree ensemble that is given the graph through fixed statistics; and GraphSAGE and GAT for the graph neural networks that recent V2X detectors build on \cite{yuce2024stgnn, li2026mpgtrans, zhang2026gatbilstm}. To compare the models fairly and consistently, we employ the same window graphs, feature set, dataset splits, threshold rule, early-stopping criterion, hardware and software environment and performance metrics in our evaluation protocol, so that the reported differences are mainly due to the modeling capability of the approach, rather than to experimental inconsistencies. We report the F1-score at the validation threshold, the AUROC, the AUPRC and the true positive rate at a 1\% false positive rate (TPR@1\%FPR), as means and standard deviations over five seeds, together with the prevalence-adjusted and attack-balanced metrics of Section~\ref{sec:model} and the run-level bootstrap intervals.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_protocols.pdf}
+\caption{Comparative F1-score and TPR@1\%FPR of LR, MLP, LightGBM, LightGBM-G, GraphSAGE and GAT on VeReMi-Extension under the random, pseudonym-disjoint, chronological and cross-hour protocols (five seeds; error bars: one standard deviation).}
+\label{fig:protocols}
+\end{figure}
+
+\begin{itemize}
+\item \textit{Effect of the split protocol.} The F1-score and TPR@1\%FPR of the six detectors under the four main protocols are plotted in Fig.~\ref{fig:protocols}, and the cross-hour values are listed in Table~\ref{tab:main}. LightGBM-G performs best under every protocol, with F1-scores of 0.983, 0.980, 0.981 and 0.980 under $\Pi_{\mathrm{rand}}$, $\Pi_{\mathrm{pseu}}$, $\Pi_{\mathrm{chr}}$ and $\Pi_{\mathrm{hour}}$, respectively. In comparison, the scores of every model fall by at most 0.3 percentage points from the random to the cross-hour protocol, even though 80.8\% of the random test node-windows belong to pseudonyms seen in training: LightGBM drops from 0.980 to 0.977, GraphSAGE from 0.979 to 0.977 and GAT from 0.979 to 0.977. LightGBM-G ranks first and logistic regression and the MLP last under all four protocols, and the middle positions of LightGBM, GraphSAGE and GAT change only within 0.3 points. Hence, with window-level features that describe behavior rather than identity, the leakage of a random split inflates VeReMi-Extension scores only slightly, and the larger pitfalls of this benchmark lie elsewhere, as the following experiments show. The random split still helps LightGBM most (0.7 points of TPR@1\%FPR, against 0.5 for GraphSAGE and 0.6 for GAT), which is consistent with trees memorizing sender-specific values.
+
+\begin{table}[t]
+\centering
+\caption{Cross-hour protocol on VeReMi-Extension (test set: the 15:00 runs; five seeds, standard deviations $\le 0.001$).}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & F1 & AUROC & AUPRC & TPR@1\%FPR & Macro TPR \\
+\midrule
+LR & 0.962 & 0.980 & 0.989 & 0.928 & 0.884 \\
+MLP & 0.974 & 0.989 & 0.994 & 0.957 & 0.917 \\
+LightGBM & 0.977 & 0.990 & 0.994 & 0.962 & 0.927 \\
+LightGBM-G & \textbf{0.980} & \textbf{0.998} & \textbf{0.998} & \textbf{0.969} & \textbf{0.937} \\
+GraphSAGE & 0.977 & 0.996 & 0.997 & 0.962 & 0.925 \\
+GAT & 0.977 & 0.997 & 0.998 & 0.961 & 0.925 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\item \textit{Model comparison with run-level intervals.} The paired run-level bootstrap differences under $\Pi_{\mathrm{hour}}$ are listed in Table~\ref{tab:boot}. LightGBM-G exceeds GAT by 0.25 points of F1-score, 0.08 points of AUROC and 0.58 points of TPR@1\%FPR, and GraphSAGE by 0.21, 0.10 and 0.50 points, and all six intervals exclude zero. In contrast, plain LightGBM and the GNNs are level in F1-score (difference with GAT 0.00 points, interval $-0.28$ to $+0.32$) and in TPR@1\%FPR, while the GNNs rank better, with an AUROC 0.68 points above LightGBM whose interval just reaches zero. The graph models do add information over the node features alone: GraphSAGE exceeds the MLP, which sees the same node features without the graph, by 0.30 points of F1-score (interval $+0.04$ to $+1.08$). Therefore, the neighborhood of a sender carries information that matters, but fixed mean and maximum statistics over the two-hop neighborhood deliver all of it to a tree ensemble, and a learned aggregation adds nothing on top. The run-level intervals are also about an order of magnitude wider than the seed standard deviations of Table~\ref{tab:main}, which shows that seed variance alone overstates the certainty of a comparison on this benchmark.
+
+\begin{table*}[t]
+\centering
+\caption{Paired run-level bootstrap on the cross-hour protocol (1000 replicates over test runs; seed-averaged scores). Differences in percentage points, $A - B$, with 95\% intervals.}
+\label{tab:boot}
+\footnotesize
+\begin{tabular}{@{}llccc@{}}
+\toprule
+$A$ & $B$ & $\Delta$F1 & $\Delta$AUROC & $\Delta$TPR@1\%FPR \\
+\midrule
+LightGBM-G & GAT & $+0.25$ [$+0.09$, $+0.73$] & $+0.08$ [$+0.02$, $+0.26$] & $+0.58$ [$+0.17$, $+1.70$] \\
+LightGBM-G & GraphSAGE & $+0.21$ [$+0.08$, $+0.59$] & $+0.10$ [$+0.02$, $+0.32$] & $+0.50$ [$+0.15$, $+1.42$] \\
+LightGBM & GAT & $+0.00$ [$-0.28$, $+0.32$] & $-0.68$ [$-2.11$, $+0.01$] & $-0.05$ [$-0.27$, $+0.54$] \\
+LightGBM & GraphSAGE & $-0.04$ [$-0.35$, $+0.24$] & $-0.66$ [$-2.19$, $+0.01$] & $-0.14$ [$-0.35$, $+0.36$] \\
+GraphSAGE & MLP & $+0.30$ [$+0.04$, $+1.08$] & $+0.69$ [$+0.03$, $+2.37$] & $+0.62$ [$-0.01$, $+1.50$] \\
+LightGBM & MLP & $+0.26$ [$+0.09$, $+0.82$] & $+0.04$ [$-0.05$, $+0.20$] & $+0.49$ [$+0.13$, $+1.45$] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\item \textit{Second dataset: VeReMi NextGen.} The results on the urban and highway scenarios of VeReMi NextGen, with the partitions released with the dataset, are listed in Table~\ref{tab:nextgen}. LightGBM and LightGBM-G perform best in both scenarios, with F1-scores of 0.970 and 0.970 (urban) and 0.957 and 0.956 (highway), and TPR@1\%FPR of 0.951 and 0.952 (urban) and 0.928 and 0.929 (highway), respectively. In comparison, GraphSAGE and GAT reach F1-scores of 0.967 (urban) and 0.952 and 0.951 (highway), and TPR@1\%FPR between 0.922 and 0.945. The GNNs are therefore 0.3 to 0.6 points below the trees in F1-score and 0.4 to 0.8 points below in TPR@1\%FPR, and LightGBM-G also has the highest AUROC (0.989 urban, 0.978 highway). Thus, the result of VeReMi-Extension holds in a second city, with another simulator and fifteen other attack types, and on this dataset plain LightGBM already matches the graph models.
+
+\begin{table}[t]
+\centering
+\caption{VeReMi NextGen (InTAS), dataset partitions, five seeds (standard deviations $\le 0.003$).}
+\label{tab:nextgen}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Urban} & \multicolumn{3}{c}{Highway} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & F1 & AUROC & TPR@1\% & F1 & AUROC & TPR@1\% \\
+\midrule
+LR & 0.950 & 0.970 & 0.919 & 0.932 & 0.966 & 0.862 \\
+MLP & 0.967 & 0.979 & 0.945 & 0.951 & 0.972 & 0.921 \\
+LightGBM & \textbf{0.970} & 0.983 & 0.951 & \textbf{0.957} & 0.975 & 0.928 \\
+LightGBM-G & \textbf{0.970} & \textbf{0.989} & \textbf{0.952} & 0.956 & \textbf{0.978} & \textbf{0.929} \\
+GraphSAGE & 0.967 & 0.985 & 0.945 & 0.952 & 0.975 & 0.924 \\
+GAT & 0.967 & 0.986 & 0.944 & 0.951 & 0.976 & 0.922 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_prevalence.pdf}
+\caption{Comparative F1-score of LR, MLP, LightGBM, LightGBM-G, GraphSAGE and GAT on the cross-hour test set as the attacker share is re-weighted from the native 55.8\% to 1\%, (a) with the threshold chosen on the validation set at the native share and (b) with the threshold re-tuned on the re-weighted validation set (five seeds).}
+\label{fig:prevalence}
+\end{figure}
+
+\item \textit{Attacker share and operating point.} The F1-score of the six detectors as the attacker share falls from the native 55.8\% to 1\% is plotted in Fig.~\ref{fig:prevalence}. With the threshold a published model would carry, chosen at the native share, LightGBM keeps the highest precision and F1-score at an attacker share of 1\%, with 0.631 and 0.759, followed by LightGBM-G with 0.604 and 0.741. In contrast, the MLP falls to 0.534 and 0.686, GraphSAGE to 0.444 and 0.607, GAT to 0.430 and 0.593 and logistic regression to 0.313 and 0.469. The cause is the false positive rate at the F1-optimal threshold: at the native share, a liberal threshold costs little, and GraphSAGE and GAT settle at 4.4 and 4.8 false alarms per benign vehicle-hour, against 2.1 for LightGBM and 2.4 for LightGBM-G, although all four have nearly the same F1-score at the native share. When the threshold is re-tuned for the share, every model except logistic regression recovers to an F1-score between 0.940 and 0.951 at 1\%, LightGBM-G being highest, and the false alarms fall below 0.1 per benign vehicle-hour. Hence, a model ranking at the native share of VeReMi-Extension does not carry over to a realistic share, the gap between the best and worst detector at 1\% (29.0 points of F1-score with the native threshold) is 16 times the gap at the native share (1.8 points), and the threshold, not the architecture, decides most of the result.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_per_attack.pdf}
+\caption{TPR at a 1\% false positive rate on genuine node-windows for each VeReMi-Extension attack type, for LR, MLP, LightGBM, LightGBM-G, GraphSAGE and GAT on the cross-hour protocol (mean of five seeds).}
+\label{fig:perattack}
+\end{figure*}
+
+\item \textit{Pooled versus attack-balanced scores.} The TPR@1\%FPR of every detector on each of the 19 attack types is plotted in Fig.~\ref{fig:perattack}, and the attack-balanced rates are listed in Table~\ref{tab:main}. LightGBM-G performs best in attack-balanced TPR and AUROC, with 0.937 and 0.994, against 0.927 and 0.979 for LightGBM, 0.925 and 0.992 for GraphSAGE and 0.925 and 0.992 for GAT. In comparison, the pooled TPR of every model is 3.2 to 4.5 points above its attack-balanced TPR, because the four Sybil attacks, three of which are detected almost perfectly by every model, contribute 72.8\% of the malicious test node-windows. Three attacks remain hard for every model: constant position offset (TPR between 0.004 and 0.270), eventual stop (0.778 to 0.784) and GridSybil (0.667 to 0.849). The eventual-stop rate is the same for all six models within 0.6 points, which indicates a ceiling of the labels rather than of the detectors: an eventual-stop attacker is labelled malicious for the whole run, but its beacons are genuine until it starts to report a frozen position. The graph context helps exactly where collective evidence exists: LightGBM-G raises GridSybil from 0.792 to 0.849 and constant position offset from 0.108 to 0.270 over LightGBM, while the plain trees are best on the speed-offset attacks (0.998 and 1.000, against 0.964 and 0.982 for GAT). Therefore, a pooled score hides both the hard attacks and the differences between models, and the attack-balanced view is needed to see where each model wins.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_lofo.pdf}
+\caption{TPR@1\%FPR on attack families withheld from training (filled bars) and on the same test runs when the family is seen in training (outlined bars), for LR, MLP, LightGBM, LightGBM-G, GraphSAGE and GAT (cross-hour runs; three seeds for the withheld families, five for the seen ones).}
+\label{fig:lofo}
+\end{figure*}
+
+\item \textit{Attack families absent from training.} The detection of each attack family when it is withheld from training is plotted in Fig.~\ref{fig:lofo}, against the same test runs when the family is seen. LightGBM performs best on unseen families, with TPR@1\%FPR of 0.763 (position), 0.974 (speed), 0.887 (behavior), 0.989 (replay and delay), 0.998 (DoS) and 0.883 (Sybil). In contrast, GAT reaches 0.741, 0.865, 0.880, 0.954, 0.997 and 0.702, and GraphSAGE 0.743, 0.906, 0.884, 0.962, 0.997 and 0.796. The largest loss is on unseen Sybil attacks, where the TPR of GAT falls from 0.968 when Sybil attacks are seen to 0.702 when they are not, a drop of 26.6 points, against 8.6 points for LightGBM (0.969 to 0.883). LightGBM-G, which is best when every family is seen, falls to 0.750 on unseen Sybil attacks, 13.3 points below plain LightGBM. DoS attacks transfer for every model (0.997 or more), because the rate and inter-arrival features of a flooding sender do not depend on the variant. Thus, the models that use the neighborhood most fit the collective patterns of the Sybil variants they have seen, and they lose most when the variant changes; a closed-world test, in which every attack type is present in training, hides this weakness.
+\end{itemize}
+
+\subsection{Ablation Study}
+The ablation follows two ladders on the cross-hour protocol, with the same split, windows, threshold rule and training configuration for every rung (Fig.~\ref{fig:features}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_features.pdf}
+\caption{Pooled TPR@1\%FPR and attack-balanced TPR of LightGBM on the cross-hour protocol with one feature family, with all families but one, and with all features (three seeds).}
+\label{fig:features}
+\end{figure}
+
+\textit{Feature families.} LightGBM on the identity features alone reaches an F1-score of 0.840 and an attack-balanced TPR of 0.314, which shows that pseudonym statistics detect the DoS attacks and three of the four Sybil attacks (0.84 to 1.00) and almost nothing else. On the timing features alone it reaches 0.846 and 0.413: the DoS family (0.970 to 0.978) and the Sybil DoS attacks (0.981 and 0.984) and the eventual-stop attack (0.785, the same ceiling as the full model) are fully covered by timing, which indicates that rate and inter-arrival statistics, not deep models, are what solves the flooding attacks of VeReMi-Extension. On the reception features alone it reaches 0.830 and 0.430, with good detection of the large position jumps (0.855 to 0.988) but not of speed attacks. On the kinematic features alone it reaches 0.967 and 0.907, within 1.0 point of the full model in F1-score, which indicates that position and speed consistency carry most of the benchmark. Removing one family at a time confirms this: without the kinematic features, the F1-score falls to 0.906 and the attack-balanced TPR to 0.602; without the reception or the identity features, it falls to 0.975 and 0.974; without the timing features, it does not fall at all (0.977), because the kinematic and reception features already detect delayed messages and DoS through their side effects (0.996 and 0.994 without timing).
+
+\textit{Graph context.} Adding the graph to node features raises the F1-score from 0.974 (MLP) to 0.977 (GraphSAGE, GAT), a gain of 0.3 points, and from 0.977 (LightGBM) to 0.980 (LightGBM-G), the same gain for trees, which shows that the benefit of the graph is a property of the information, not of the learner. Replacing the fixed aggregation of LightGBM-G with learned message passing does not add accuracy on either dataset, and replacing mean aggregation (GraphSAGE) with attention (GAT) leaves the F1-score unchanged (0.977 and 0.977) while it multiplies the training time by 2.6.
+
+\subsection{Complexity Analysis}
+Let $N$ be the number of sender node-windows in a window, $M$ the number of reception edges, $d$ and $d_e$ the node and edge feature sizes, $h$ the hidden size, $L$ the number of message-passing layers, $T$ the number of trees and $D$ their depth. Logistic regression costs $O(d)$ per node-window and the MLP $O(dh + h^2)$. LightGBM costs $O(TD)$ per node-window at inference. LightGBM-G adds the graph-context features, whose cost per window is $O(M\,d_e)$ for the edge statistics and $O(N \bar{k} d)$ for the two-hop statistics, where $\bar{k}$ is the mean two-hop degree; the product $AA^{\top}$ that finds the two-hop neighbors costs $O(\sum_u \deg(u)^2)$ over the receivers $u$. A GNN layer costs $O(N h d + M h (h + d_e))$, so GraphSAGE and GAT cost $O(L(N h^2 + M h^2))$ per window, GAT with a constant factor for the attention heads, showing that all detectors scale linearly with the number of senders, and that the graph models and LightGBM-G scale linearly with the number of reception edges, with the GNNs quadratically in the hidden size.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_cost.pdf}
+\caption{F1-score on the cross-hour protocol against training time per run on one CPU thread for LR, MLP, LightGBM, LightGBM-G, GraphSAGE and GAT (mean of five seeds).}
+\label{fig:cost}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Measured cost on the cross-hour protocol (one CPU thread, mean of five seeds).}
+\label{tab:cost}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Training (s) & Inference ($\mu$s/node-window) & Parameters \\
+\midrule
+LR & 5.4 & 0.3 & 49 \\
+MLP & 20.5 & 1.4 & 22,913 \\
+LightGBM & 14.1 & 11.3 & 28,400$^{\dagger}$ \\
+LightGBM-G & 44.1 & 26.0 & 55,475$^{\dagger}$ \\
+GraphSAGE & 56.1 & 4.1 & 22,913 \\
+GAT & 147.4 & 10.6 & 23,169 \\
+\bottomrule
+\multicolumn{4}{@{}l}{\scriptsize $^{\dagger}$ tree nodes (split and leaf nodes of all trees).}
+\end{tabular}
+\end{table}
+
+In addition, the measured cost is listed in Table~\ref{tab:cost} and plotted against the F1-score in Fig.~\ref{fig:cost}. LightGBM trains in 14.1\,s, 10.5 times faster than GAT (147.4\,s) and 4.0 times faster than GraphSAGE (56.1\,s), at the same F1-score, and LightGBM-G trains in 44.1\,s, 3.3 times faster than GAT, at a higher F1-score. At inference, the GNNs are cheaper per node-window when a whole window is scored in one batch (4.1\,$\mu$s for GraphSAGE, against 11.3\,$\mu$s for LightGBM and 26.0\,$\mu$s for LightGBM-G, including the graph-context features), but every detector scores a window of 33 senders in less than 1\,ms, far below the 100\,ms beacon interval. Hence, the choice between the models is not constrained by inference latency on RSU-class hardware, and the trees are the cheaper option for training and retraining.
+
+\subsection{Roadside Unit Case Study}
+As a deployment case, consider an RSU that hears, as in VeReMi-Extension, 32.4 sender pseudonyms per ten-second window on average, that is, 11,664 node-windows per hour, of which 1\% are malicious. With the thresholds chosen at the benchmark's native share, GAT raises 152 false alarms per hour for 113 true ones, so that 57\% of its alarms are false, and LightGBM raises 68 false alarms for 112 true ones. With the threshold re-tuned on validation data re-weighted to the 1\% share, LightGBM-G raises about 3 false alarms per hour while it detects 109 of the 117 malicious node-windows, and GAT about 2 while it detects 106. The detector that did worst in this setting, GAT with the native threshold, is also the one with the highest AUROC among the neural models (0.997); its ranking quality is not in question, but its F1-optimal threshold at a 56\% share is too liberal for a 1\% share. The attacks that the RSU would still miss at the re-tuned threshold are, for every model, constant position offsets, the first part of eventual-stop runs and part of the GridSybil pseudonyms, as Fig.~\ref{fig:perattack} shows. Therefore, an RSU operator gains more from setting the operating point for the expected attacker share than from replacing a tree ensemble with a GNN.
+
+\subsection{Implications and Limitations}
+The implications of the proposed TRACE protocol on academia and industry include the following. For academia, a V2X detector should be reported with a run- or time-disjoint split, with precision, F1-score and alarm load at a realistic attacker share, with per-attack and attack-balanced rates, with at least one withheld attack family, against a tuned tree ensemble that receives the same graph information, and with intervals over runs rather than over seeds; on VeReMi-Extension, the high nineties that a deep model reaches are matched by LightGBM with fixed graph statistics. For industry, the results indicate that a tree ensemble with kinematic, timing and simple neighborhood features is a strong and cheap default for RSU and backend misbehavior detection, that the threshold should be set for the expected attacker share, and that the detection of unseen Sybil variants should be tested before a graph model is deployed. The study is limited to simulated traces and to window-level features fixed in advance; a deep model that learns from raw beacon sequences, or larger and more varied traffic with real radio effects, could change the balance, and the leave-one-family-out results rest on one run per attack type and hour.

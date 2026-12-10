@@ -1,0 +1,87 @@
+\section{TRACE Model}
+\label{sec:model}
+This section gives the formal objects of TRACE: the window graphs, the samples that are scored, the graph-context features given to tree models, the split protocols and the adjusted metrics. Table~\ref{tab:symbols} lists the symbols.
+
+\begin{table}[t]
+\centering
+\caption{Definitions of the symbols.}
+\label{tab:symbols}
+\footnotesize
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+Symbol & Definition & Symbol & Definition \\
+\midrule
+$r$ & simulation run & $\Delta$ & window length (10\,s) \\
+$w$ & window index & $G_{r,w}$ & window graph \\
+$S_{r,w}$ & sender pseudonyms & $R_{r,w}$ & receivers \\
+$E_{r,w}$ & reception edges & $\mathbf{x}_v$ & node features ($d{=}48$) \\
+$\mathbf{e}_{vu}$ & edge features ($d_e{=}8$) & $y_v$ & label (1 malicious) \\
+$a_v$ & attack type & $\mathcal{N}^{(2)}(v)$ & 2-hop senders of $v$ \\
+$\mathbf{g}_v$ & graph-context vector & $f$ & detector score \\
+$\Pi$ & split protocol & $\mathcal{F}$ & attack family \\
+$\theta$ & decision threshold & $\pi$ & attacker share \\
+$\mathrm{TPR}$, $\mathrm{FPR}$ & true/false positive rate & $\mathcal{A}$ & set of attack types \\
+$B$ & bootstrap replicates & $K$ & seeds per setting \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Window Graphs and Samples}
+TRACE treats the receptions of a simulation run $r$ as a stream of time-stamped tuples (receiver, sender pseudonym, claimed position, claimed speed, send time, receive time, received signal strength). It cuts the stream into windows of length $\Delta$ and builds, for window $w$, a directed bipartite graph. It may be expressed as
+\begin{equation}
+G_{r,w} = \bigl(S_{r,w} \cup R_{r,w},\; E_{r,w},\; \{\mathbf{x}_v\},\; \{\mathbf{e}_{vu}\}\bigr),
+\end{equation}
+where $S_{r,w}$ is the set of sender pseudonyms heard in the window, $R_{r,w}$ is the set of receiving vehicles, $E_{r,w} \subseteq S_{r,w} \times R_{r,w}$ contains an edge $(v,u)$ when receiver $u$ heard pseudonym $v$, $\mathbf{x}_v \in \mathbb{R}^{d}$ is the feature vector of sender $v$ and $\mathbf{e}_{vu} \in \mathbb{R}^{d_e}$ is the feature vector of the reception link. A receiver is kept as a separate node from its own pseudonym, because linking the two would require knowledge that a roadside detector does not have. The unit that is labelled and scored is the node-window $(v, w)$ of a sender, with label $y_v = 1$ when $v$ belongs to an attacker and attack type $a_v \in \mathcal{A}$.
+
+Moreover, the node features are causal, that is, computed only from receptions up to the end of the window, and they fall into four families: kinematic features (speed, acceleration, heading and position residuals, frozen positions, sudden stops; 19 features), reception features (claimed distance to the receivers, share of receptions beyond the radio range, signal strength, overlap of receiver sets; 9 features), identity features (pseudonym age, new pseudonyms in the window, co-located pseudonyms, kinematic twins; 7 features) and timing features (message count, rate, inter-arrival statistics, transmission delay, duplicated content, non-monotonic send times; 13 features). The edge features describe each link by its claimed distance, range-rate residual, beyond-range flag, pseudonym age, message count and delay. The feature set is fixed for every model and every protocol, so that the comparison isolates the model and the protocol.
+
+\subsection{Graph-Context Features}
+A tree ensemble sees one node-window at a time. To give it the information that a GNN gathers by message passing, TRACE builds a graph-context vector for every sender. The two-hop sender neighborhood of $v$ is defined as
+\begin{equation}
+\begin{aligned}
+\mathcal{N}^{(2)}(v) = \{\, v' \in S_{r,w} \setminus \{v\} :\ & \exists\, u \in R_{r,w}, (v,u) \in E_{r,w}\\
+& \wedge\ (v',u) \in E_{r,w} \,\},
+\end{aligned}
+\end{equation}
+that is, the other pseudonyms heard by at least one of the receivers that heard $v$. The graph-context vector is
+\begin{equation}
+\begin{aligned}
+\mathbf{g}_v = \Bigl[\, & \operatorname*{mean}_{u}\mathbf{e}_{vu},\ \max_{u}\mathbf{e}_{vu},\\
+& \operatorname*{mean}_{v' \in \mathcal{N}^{(2)}(v)} \mathbf{x}_{v'},\ \max_{v' \in \mathcal{N}^{(2)}(v)} \mathbf{x}_{v'},\ |\mathcal{N}^{(2)}(v)| \,\Bigr],
+\end{aligned}
+\end{equation}
+with $2d_e + 2d + 1 = 113$ entries, where the means and maxima are taken element-wise and set to zero for an empty neighborhood. The reason behind the utilization of two-hop sender statistics is that most attacks that need the graph are collective: as an example, the pseudonyms of a GridSybil attacker are heard by the same receivers in the same window, and the maximum of the identity features over $\mathcal{N}^{(2)}(v)$ exposes the attacker's other pseudonyms even when the features of $v$ alone look plausible. In contrast to a GNN, which learns the aggregation, $\mathbf{g}_v$ fixes it in advance; this allows TRACE to test whether learning the aggregation adds anything over fixed mean and maximum statistics.
+
+\subsection{Split Protocols}
+A split protocol $\Pi$ assigns every node-window to the training, validation or test set, or drops it. TRACE uses five protocols, in increasing order of strictness:
+\begin{itemize}
+\item $\Pi_{\mathrm{rand}}$: every node-window is assigned at random, with probabilities 0.6, 0.2 and 0.2. Consecutive windows of the same pseudonym, and the same window seen through different senders, fall on both sides.
+\item $\Pi_{\mathrm{pseu}}$: whole pseudonyms (run, pseudonym pairs) are assigned at random with the same probabilities, so that no pseudonym appears in two sets, but training and test data still cover the same seconds of the same runs.
+\item $\Pi_{\mathrm{chr}}$: within each run, the first 60\% of the windows form the training set, the next 20\% the validation set and the last 20\% the test set.
+\item $\Pi_{\mathrm{hour}}$: VeReMi-Extension simulates every attack in two separate one-hour runs, from 14:00 and from 15:00. The 14:00 runs form the training set (first 75\% of the windows) and the validation set (last 25\%), and the 15:00 runs form the test set, so that test traffic, vehicles and pseudonyms are never seen in training.
+\item $\Pi_{\mathrm{lofo}}(\mathcal{F})$: as $\Pi_{\mathrm{hour}}$, but the runs of attack family $\mathcal{F}$ are removed from training and validation, and the test set holds only the 15:00 runs of $\mathcal{F}$. The six families are position (four attacks), speed (four), behavior (eventual stop, disruptive), replay and delay (data replay, delayed messages), DoS (three) and Sybil (four).
+\end{itemize}
+In addition, for VeReMi NextGen, TRACE uses the training, validation and test partitions released with the dataset \cite{hermann2026nextgen}.
+
+\subsection{Prevalence-Adjusted and Attack-Balanced Metrics}
+A detector is evaluated at a threshold $\theta$ chosen on the validation set. At $\theta$, the test set gives the true positive rate $\mathrm{TPR}(\theta)$ and the false positive rate $\mathrm{FPR}(\theta)$, which do not depend on the share of attackers. The precision at an attacker share $\pi$ can be defined as
+\begin{equation}
+\mathrm{Prec}_{\pi}(\theta) = \frac{\pi\, \mathrm{TPR}(\theta)}{\pi\, \mathrm{TPR}(\theta) + (1-\pi)\, \mathrm{FPR}(\theta)},
+\label{eq:prec}
+\end{equation}
+and the F1-score at $\pi$ is the harmonic mean of $\mathrm{Prec}_{\pi}(\theta)$ and $\mathrm{TPR}(\theta)$. The area under the precision-recall curve at $\pi$ (AUPRC$_\pi$) is computed with sample weights $\pi/\hat{\pi}$ for malicious and $(1-\pi)/(1-\hat{\pi})$ for benign node-windows, where $\hat{\pi}$ is the share in the test set. Two thresholds are reported: the one chosen at the native share, which is what a published model would carry, and one re-tuned on the re-weighted validation set, which is the best an operator could do with knowledge of $\pi$. The alarm load on an operator is expressed as
+\begin{equation}
+\mathrm{FA}_{h}(\theta) = \mathrm{FPR}(\theta) \cdot \frac{3600}{\Delta},
+\label{eq:fa}
+\end{equation}
+the number of false alarms per benign vehicle-hour.
+
+Furthermore, the pooled true positive rate weights each attack by its number of malicious node-windows, which favors attacks with many pseudonyms. TRACE therefore also reports the attack-balanced rate
+\begin{equation}
+\mathrm{TPR}_{\mathrm{macro}} = \frac{1}{|\mathcal{A}|} \sum_{a \in \mathcal{A}} \mathrm{TPR}_a(\theta_{1\%}),
+\label{eq:macro}
+\end{equation}
+where $\theta_{1\%}$ is the threshold that flags 1\% of the benign test node-windows and $\mathrm{TPR}_a$ is the detection rate on attack $a$, and the attack-balanced area under the receiver operating characteristic curve (AUROC), the mean over $a$ of the AUROC between all benign node-windows and those of attack $a$.
+
+\subsection{Run-Level Uncertainty}
+Seeds only capture the randomness of training. Since VeReMi-Extension contains one run per attack and hour, the variation of the data is captured by resampling runs. For two detectors $A$ and $B$, TRACE averages each detector's scores over its $K$ seeds, draws $B$ bootstrap samples of the test runs with replacement \cite{efron1979bootstrap}, and recomputes the difference of each metric on each sample. The interval between the 2.5th and 97.5th percentiles is reported, and a difference is read as supported when the interval excludes zero.

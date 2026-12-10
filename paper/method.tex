@@ -1,0 +1,49 @@
+\section{TRACE Method}
+\label{sec:method}
+This section describes the procedure of TRACE: how the samples are built, which detectors are trained, how they are trained and thresholded, and how the results are aggregated. Algorithm~\ref{alg:trace} summarizes the procedure.
+
+\subsection{Phase 1: Graph Construction}
+TRACE parses the reception logs of every run, cuts them into windows of $\Delta = 10$\,s and computes the node and edge features of Section~\ref{sec:model}. A logarithmic transform is applied to the heavy-tailed count and distance features. The graphs, the node-windows and the graph-context vectors $\mathbf{g}_v$ are computed once and shared by every protocol and every model. For each protocol, the standardization statistics used by logistic regression, the MLP and the GNNs are recomputed on the training node-windows of that protocol only, so that no statistic of the test data reaches training.
+
+\subsection{Phase 2: Detector Ladder}
+TRACE trains six detectors that form a ladder of capacity and of access to the graph:
+\begin{itemize}
+\item Logistic regression (LR) on $\mathbf{x}_v$: a linear reference.
+\item MLP on $\mathbf{x}_v$: two hidden layers of 128 units with ReLU activation and dropout 0.1, the non-linear deep model without the graph.
+\item LightGBM \cite{ke2017lightgbm} on $\mathbf{x}_v$: gradient-boosted trees with 63 leaves, learning rate 0.05, feature subsampling 0.5, row subsampling 0.8 and up to 2000 trees.
+\item LightGBM-G on $[\mathbf{x}_v, \mathbf{g}_v]$: the same trees with the fixed graph-context features.
+\item GraphSAGE \cite{hamilton2017sage}: two message-passing layers of 64 units over the window graph, with the edge features concatenated to each message and mean aggregation, followed by a two-layer head on the final state and $\mathbf{x}_v$.
+\item GAT \cite{velickovic2018gat}: as GraphSAGE, with two-head attention whose scores also depend on the edge features.
+\end{itemize}
+Moreover, the GNNs see the whole window graph, including the receivers, and are trained transductively within a window: under $\Pi_{\mathrm{rand}}$ and $\Pi_{\mathrm{pseu}}$ a test sender may share a window with training senders, exactly as in the published studies that use these splits.
+
+\subsection{Phase 3: Training and Thresholding}
+The neural detectors are trained with the Adam optimizer \cite{kingma2015adam} (learning rate $10^{-3}$, weight decay $10^{-5}$), a binary cross-entropy loss weighted by the class ratio, and early stopping on the validation AUPRC (patience 5 epochs for the MLP, 4 for the GNNs, at most 40 and 20 epochs). LightGBM and LightGBM-G use early stopping on the validation AUPRC with a patience of 100 trees. For every detector, the decision threshold $\theta$ is the value that maximizes the F1-score on the validation set, and it is frozen before the test set is scored. The same rule is applied to every model, so that differences in F1-score are not due to a more favorable operating point.
+
+\subsection{Phase 4: Aggregation}
+Every detector is trained with $K = 5$ seeds under $\Pi_{\mathrm{rand}}$, $\Pi_{\mathrm{pseu}}$, $\Pi_{\mathrm{chr}}$, $\Pi_{\mathrm{hour}}$ and on VeReMi NextGen, and with three seeds under each of the six $\Pi_{\mathrm{lofo}}$ protocols. For $\Pi_{\mathrm{rand}}$ and $\Pi_{\mathrm{pseu}}$, the seed also changes the random partition. TRACE stores the validation and test scores of every run and computes all metrics from them, which allows prevalence adjustment, per-attack analysis and the run-level bootstrap with $B = 1000$ to be done without retraining.
+
+\begin{algorithm}[t]
+\caption{TRACE benchmark procedure}
+\label{alg:trace}
+\footnotesize
+\begin{algorithmic}[1]
+\Require reception logs of all runs; protocols $\{\Pi\}$; detectors $\{\mathcal{M}\}$; seeds $K$
+\State Build $G_{r,w}$, $\mathbf{x}_v$, $\mathbf{e}_{vu}$ for every run and window \Comment{Phase 1}
+\State Compute $\mathbf{g}_v$ from $\mathcal{N}^{(2)}(v)$ for every sender node-window
+\For{each protocol $\Pi$}
+  \State Assign node-windows to train / validation / test / drop
+  \State Fit scaling statistics on the training node-windows of $\Pi$
+  \For{each detector $\mathcal{M}$ and seed $k \le K$} \Comment{Phases 2--3}
+    \State Train $\mathcal{M}$ with early stopping on validation AUPRC
+    \State $\theta \gets \arg\max_{\theta} \mathrm{F1}_{\mathrm{val}}(\theta)$; store validation and test scores
+  \EndFor
+\EndFor
+\For{each stored score set} \Comment{Phase 4}
+  \State Compute F1, AUROC, AUPRC, TPR@1\%FPR at the native share
+  \State Compute $\mathrm{Prec}_\pi$, $\mathrm{F1}_\pi$, $\mathrm{AUPRC}_\pi$, $\mathrm{FA}_h$ for $\pi \in \{0.2, 0.1, 0.05, 0.01\}$
+  \State Compute $\mathrm{TPR}_a$ per attack, $\mathrm{TPR}_{\mathrm{macro}}$ and macro AUROC
+\EndFor
+\State Run-level paired bootstrap ($B$ replicates) for selected detector pairs
+\end{algorithmic}
+\end{algorithm}

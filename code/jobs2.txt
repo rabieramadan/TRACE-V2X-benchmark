@@ -1,0 +1,8 @@
+../data/graphs/veremi_ext_1416_v2.pt vx --feats mobility --jobs hour,lgbm,0 hour,lgbm,1 hour,lgbm,2
+../data/graphs/veremi_ext_1416_v2.pt vx --feats radio --jobs hour,lgbm,0 hour,lgbm,1 hour,lgbm,2
+../data/graphs/veremi_ext_1416_v2.pt vx --feats crypto --jobs hour,lgbm,0 hour,lgbm,1 hour,lgbm,2
+../data/graphs/veremi_ext_1416_v2.pt vx --feats protocol --jobs hour,lgbm,0 hour,lgbm,1 hour,lgbm,2
+../data/graphs/veremi_ext_1416_v2.pt vx --feats mobility+radio+crypto --jobs hour,lgbm,0 hour,lgbm,1 hour,lgbm,2
+../data/graphs/veremi_ext_1416_v2.pt vx --feats mobility+radio+protocol --jobs hour,lgbm,0 hour,lgbm,1 hour,lgbm,2
+../data/graphs/veremi_ext_1416_v2.pt vx --feats mobility+crypto+protocol --jobs hour,lgbm,0 hour,lgbm,1 hour,lgbm,2
+../data/graphs/veremi_ext_1416_v2.pt vx --feats radio+crypto+protocol --jobs hour,lgbm,0 hour,lgbm,1 hour,lgbm,2

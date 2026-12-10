@@ -1,0 +1,72 @@
+../data/graphs/veremi_ext_1416_v2.pt vx random,gat,0 random,gat,1 random,gat,2 random,gat,3 random,gat,4
+../data/graphs/veremi_ext_1416_v2.pt vx pseudo,gat,0 pseudo,gat,1 pseudo,gat,2 pseudo,gat,3 pseudo,gat,4
+../data/graphs/veremi_ext_1416_v2.pt vx chrono,gat,0 chrono,gat,1 chrono,gat,2 chrono,gat,3 chrono,gat,4
+../data/graphs/veremi_ext_1416_v2.pt vx hour,gat,0 hour,gat,1 hour,gat,2 hour,gat,3 hour,gat,4
+../data/graphs/intas_urban_v2.pt iu given,gat,0 given,gat,1 given,gat,2 given,gat,3 given,gat,4
+../data/graphs/intas_highway_v2.pt ih given,gat,0 given,gat,1 given,gat,2 given,gat,3 given,gat,4
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:position,gat,0 lofo:position,gat,1 lofo:position,gat,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:speed,gat,0 lofo:speed,gat,1 lofo:speed,gat,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:behaviour,gat,0 lofo:behaviour,gat,1 lofo:behaviour,gat,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:replay_delay,gat,0 lofo:replay_delay,gat,1 lofo:replay_delay,gat,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:dos,gat,0 lofo:dos,gat,1 lofo:dos,gat,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:sybil,gat,0 lofo:sybil,gat,1 lofo:sybil,gat,2
+../data/graphs/veremi_ext_1416_v2.pt vx random,sage,0 random,sage,1 random,sage,2 random,sage,3 random,sage,4
+../data/graphs/veremi_ext_1416_v2.pt vx pseudo,sage,0 pseudo,sage,1 pseudo,sage,2 pseudo,sage,3 pseudo,sage,4
+../data/graphs/veremi_ext_1416_v2.pt vx chrono,sage,0 chrono,sage,1 chrono,sage,2 chrono,sage,3 chrono,sage,4
+../data/graphs/veremi_ext_1416_v2.pt vx hour,sage,0 hour,sage,1 hour,sage,2 hour,sage,3 hour,sage,4
+../data/graphs/intas_urban_v2.pt iu given,sage,0 given,sage,1 given,sage,2 given,sage,3 given,sage,4
+../data/graphs/intas_highway_v2.pt ih given,sage,0 given,sage,1 given,sage,2 given,sage,3 given,sage,4
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:position,sage,0 lofo:position,sage,1 lofo:position,sage,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:speed,sage,0 lofo:speed,sage,1 lofo:speed,sage,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:behaviour,sage,0 lofo:behaviour,sage,1 lofo:behaviour,sage,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:replay_delay,sage,0 lofo:replay_delay,sage,1 lofo:replay_delay,sage,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:dos,sage,0 lofo:dos,sage,1 lofo:dos,sage,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:sybil,sage,0 lofo:sybil,sage,1 lofo:sybil,sage,2
+../data/graphs/veremi_ext_1416_v2.pt vx random,lgbm_g,0 random,lgbm_g,1 random,lgbm_g,2 random,lgbm_g,3 random,lgbm_g,4
+../data/graphs/veremi_ext_1416_v2.pt vx pseudo,lgbm_g,0 pseudo,lgbm_g,1 pseudo,lgbm_g,2 pseudo,lgbm_g,3 pseudo,lgbm_g,4
+../data/graphs/veremi_ext_1416_v2.pt vx chrono,lgbm_g,0 chrono,lgbm_g,1 chrono,lgbm_g,2 chrono,lgbm_g,3 chrono,lgbm_g,4
+../data/graphs/veremi_ext_1416_v2.pt vx hour,lgbm_g,0 hour,lgbm_g,1 hour,lgbm_g,2 hour,lgbm_g,3 hour,lgbm_g,4
+../data/graphs/intas_urban_v2.pt iu given,lgbm_g,0 given,lgbm_g,1 given,lgbm_g,2 given,lgbm_g,3 given,lgbm_g,4
+../data/graphs/intas_highway_v2.pt ih given,lgbm_g,0 given,lgbm_g,1 given,lgbm_g,2 given,lgbm_g,3 given,lgbm_g,4
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:position,lgbm_g,0 lofo:position,lgbm_g,1 lofo:position,lgbm_g,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:speed,lgbm_g,0 lofo:speed,lgbm_g,1 lofo:speed,lgbm_g,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:behaviour,lgbm_g,0 lofo:behaviour,lgbm_g,1 lofo:behaviour,lgbm_g,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:replay_delay,lgbm_g,0 lofo:replay_delay,lgbm_g,1 lofo:replay_delay,lgbm_g,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:dos,lgbm_g,0 lofo:dos,lgbm_g,1 lofo:dos,lgbm_g,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:sybil,lgbm_g,0 lofo:sybil,lgbm_g,1 lofo:sybil,lgbm_g,2
+../data/graphs/veremi_ext_1416_v2.pt vx random,mlp,0 random,mlp,1 random,mlp,2 random,mlp,3 random,mlp,4
+../data/graphs/veremi_ext_1416_v2.pt vx pseudo,mlp,0 pseudo,mlp,1 pseudo,mlp,2 pseudo,mlp,3 pseudo,mlp,4
+../data/graphs/veremi_ext_1416_v2.pt vx chrono,mlp,0 chrono,mlp,1 chrono,mlp,2 chrono,mlp,3 chrono,mlp,4
+../data/graphs/veremi_ext_1416_v2.pt vx hour,mlp,0 hour,mlp,1 hour,mlp,2 hour,mlp,3 hour,mlp,4
+../data/graphs/intas_urban_v2.pt iu given,mlp,0 given,mlp,1 given,mlp,2 given,mlp,3 given,mlp,4
+../data/graphs/intas_highway_v2.pt ih given,mlp,0 given,mlp,1 given,mlp,2 given,mlp,3 given,mlp,4
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:position,mlp,0 lofo:position,mlp,1 lofo:position,mlp,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:speed,mlp,0 lofo:speed,mlp,1 lofo:speed,mlp,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:behaviour,mlp,0 lofo:behaviour,mlp,1 lofo:behaviour,mlp,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:replay_delay,mlp,0 lofo:replay_delay,mlp,1 lofo:replay_delay,mlp,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:dos,mlp,0 lofo:dos,mlp,1 lofo:dos,mlp,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:sybil,mlp,0 lofo:sybil,mlp,1 lofo:sybil,mlp,2
+../data/graphs/veremi_ext_1416_v2.pt vx random,lgbm,0 random,lgbm,1 random,lgbm,2 random,lgbm,3 random,lgbm,4
+../data/graphs/veremi_ext_1416_v2.pt vx pseudo,lgbm,0 pseudo,lgbm,1 pseudo,lgbm,2 pseudo,lgbm,3 pseudo,lgbm,4
+../data/graphs/veremi_ext_1416_v2.pt vx chrono,lgbm,0 chrono,lgbm,1 chrono,lgbm,2 chrono,lgbm,3 chrono,lgbm,4
+../data/graphs/veremi_ext_1416_v2.pt vx hour,lgbm,0 hour,lgbm,1 hour,lgbm,2 hour,lgbm,3 hour,lgbm,4
+../data/graphs/intas_urban_v2.pt iu given,lgbm,0 given,lgbm,1 given,lgbm,2 given,lgbm,3 given,lgbm,4
+../data/graphs/intas_highway_v2.pt ih given,lgbm,0 given,lgbm,1 given,lgbm,2 given,lgbm,3 given,lgbm,4
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:position,lgbm,0 lofo:position,lgbm,1 lofo:position,lgbm,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:speed,lgbm,0 lofo:speed,lgbm,1 lofo:speed,lgbm,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:behaviour,lgbm,0 lofo:behaviour,lgbm,1 lofo:behaviour,lgbm,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:replay_delay,lgbm,0 lofo:replay_delay,lgbm,1 lofo:replay_delay,lgbm,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:dos,lgbm,0 lofo:dos,lgbm,1 lofo:dos,lgbm,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:sybil,lgbm,0 lofo:sybil,lgbm,1 lofo:sybil,lgbm,2
+../data/graphs/veremi_ext_1416_v2.pt vx random,logreg,0 random,logreg,1 random,logreg,2 random,logreg,3 random,logreg,4
+../data/graphs/veremi_ext_1416_v2.pt vx pseudo,logreg,0 pseudo,logreg,1 pseudo,logreg,2 pseudo,logreg,3 pseudo,logreg,4
+../data/graphs/veremi_ext_1416_v2.pt vx chrono,logreg,0 chrono,logreg,1 chrono,logreg,2 chrono,logreg,3 chrono,logreg,4
+../data/graphs/veremi_ext_1416_v2.pt vx hour,logreg,0 hour,logreg,1 hour,logreg,2 hour,logreg,3 hour,logreg,4
+../data/graphs/intas_urban_v2.pt iu given,logreg,0 given,logreg,1 given,logreg,2 given,logreg,3 given,logreg,4
+../data/graphs/intas_highway_v2.pt ih given,logreg,0 given,logreg,1 given,logreg,2 given,logreg,3 given,logreg,4
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:position,logreg,0 lofo:position,logreg,1 lofo:position,logreg,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:speed,logreg,0 lofo:speed,logreg,1 lofo:speed,logreg,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:behaviour,logreg,0 lofo:behaviour,logreg,1 lofo:behaviour,logreg,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:replay_delay,logreg,0 lofo:replay_delay,logreg,1 lofo:replay_delay,logreg,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:dos,logreg,0 lofo:dos,logreg,1 lofo:dos,logreg,2
+../data/graphs/veremi_ext_1416_v2.pt vx lofo:sybil,logreg,0 lofo:sybil,logreg,1 lofo:sybil,logreg,2
