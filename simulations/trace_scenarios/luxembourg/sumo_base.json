@@ -1,0 +1,28 @@
+{
+  "net": "/home/claude/src/F2MD/veins-f2md/f2md-networks/LuSTNanoScenario/lust.net.xml",
+  "routes": [
+    "/home/claude/src/F2MD/veins-f2md/f2md-networks/LuSTNanoScenario/buslines.rou.xml",
+    "/home/claude/src/F2MD/veins-f2md/f2md-networks/LuSTNanoScenario/due.local.actuated.0.rou.xml",
+    "/home/claude/src/F2MD/veins-f2md/f2md-networks/LuSTNanoScenario/due.local.actuated.1.rou.xml",
+    "/home/claude/src/F2MD/veins-f2md/f2md-networks/LuSTNanoScenario/due.local.actuated.2.rou.xml"
+  ],
+  "adds": [
+    "/home/claude/src/F2MD/veins-f2md/f2md-networks/LuSTNanoScenario/vtypes.add.xml",
+    "/home/claude/src/F2MD/veins-f2md/f2md-networks/LuSTNanoScenario/lust.add.xml"
+  ],
+  "poly": "/home/claude/src/F2MD/veins-f2md/f2md-networks/LuSTNanoScenario/lust.poly.xml",
+  "options": {
+    "ignore-junction-blocker": "20",
+    "time-to-teleport": "600",
+    "max-depart-delay": "600",
+    "routing-algorithm": "dijkstra"
+  },
+  "step": 0.1,
+  "tls_in_roi": [
+    "-12084",
+    "-12582",
+    "-16128",
+    "-1644",
+    "-16936"
+  ]
+}

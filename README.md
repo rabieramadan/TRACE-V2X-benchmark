@@ -1,31 +1,37 @@
-# TRACE: a benchmark for V2X misbehavior detection
+# TRACE: a leakage-aware benchmark for V2X misbehavior detection
 
-Code, per-run results and LaTeX source for the TRACE benchmark paper (under submission; please do not redistribute).
+Code, per-run results, multi-city simulation setup and LaTeX source for the paper
+*Do We Need Deep Models for V2X Misbehavior Detection? A Leakage-Aware Benchmark of Tree Ensembles and Graph Neural Networks*
+(R. A. Ramadan, A. Heidari, R. Passerone; submitted to IEEE Transactions on Vehicular Technology). Please do not redistribute before publication.
 
 | Folder | Content |
 |---|---|
-| `code/` | `core.py` (node table, graph-context features, five split protocols, six detectors), `analyze.py` (all tables), `figs.py` (paper figures), job lists and run scripts for the 312 runs |
-| `code/runs/` | per-run JSON results (metrics and timing) |
-| `code/results/` | `tables.md` and `summary.json` used in the paper |
-| `paper/` | Overleaf project (`main.tex` and section files, `references.bib`, figures) and the compiled PDF |
-| `data/` | `download_data.sh`: where to get the inputs and a layout check. No data is stored in git. |
+| `code/` | `core.py` (node table, graph-context features, split protocols, six detectors), `analyze.py` (tables), `figs.py` (figures), `run_all.py` and job lists for the VeReMi-Extension and VeReMi NextGen runs |
+| `code/runs/`, `code/results/` | per-run JSON results; `tables.md` and `summary.json` used in the paper |
+| `city/` | TRACE on the five simulated cities: `code/city_bench.py` (city, cross-city and pooled protocols, input variants), `analyze_city.py`, `make_city_tex.py`, job lists and run scripts; `runs/` per-run JSON; `results/` tables and summary |
+| `simulations/` | Simulation setup as run: OMNeT++ scenario files and per-city configuration (`trace_scenarios/`), build and run tools (`tools/`), and `veins-f2md-trace.patch` (RSSI/SNR/CBR logging). SUMO 1.18.0, OMNeT++ 5.6.2, Veins 5.0 (veins-f2md 340e3cb), F2MD e8ac8c5 |
+| `paper/` | Overleaf project (`main.tex`, section files, `references.bib`, `IEEEtran.cls`, figures) and the compiled PDF |
+| `data/` | `download_data.sh`: where to get the inputs and a layout check. No data is stored in git |
 
 ## Data
 
-TRACE reads three cached window graphs from the AMIN pipeline, placed in `data/graphs/`:
-`veremi_ext_1416_v2.pt`, `intas_urban_v2.pt`, `intas_highway_v2.pt` (about 0.9 GB together).
-Copy them from `AMIN_data_graphs.zip` in the AMIN release, or rebuild them from VeReMi-Extension and
-VeReMi NextGen with the AMIN code. Run `bash data/download_data.sh` for sources and a check.
+- VeReMi-Extension and VeReMi NextGen window graphs (`veremi_ext_1416_v2.pt`, `intas_urban_v2.pt`, `intas_highway_v2.pt`) go in `data/graphs/`; see `data/download_data.sh`.
+- City window graphs (`{luxembourg,monaco,bologna,cologne,muscat}_{v2,v3}.pt`) go in `data/city_graphs/`. They are shared with reviewers on request, or rebuilt with `simulations/` (SUMO scenario inputs are the public LuST, MoST, Bologna and TAPASCologne scenarios; Muscat is built from OpenStreetMap with `simulations/tools/muscat_build.sh`).
 
 ## Running
 
 ```bash
-git clone <AMIN repository>  ../AMIN      # GNN layers and metrics come from the amin package
-export AMIN_DIR=../AMIN                    # default: ./amin_src (folder holding the amin package)
-pip install -r ../AMIN/requirements.txt lightgbm
-python code/run_all.py                     # 4 parallel CPU workers, writes code/out/ (any OS)
-python code/analyze.py                     # tables -> code/results/
-python code/figs.py                        # figures -> paper/figures/
+git clone <AMIN repository> ../AMIN        # GNN layers and metrics come from the amin package
+export AMIN_DIR=../AMIN                     # default: ./amin_src
+pip install -r requirements.txt
+python code/run_all.py                      # VeReMi runs (4 CPU workers) -> code/out/
+python code/analyze.py && python code/figs.py
+bash city/code/runall_city.sh               # city runs -> city/runs/ (also runall_enh*.sh, runall_muscat.sh)
+python city/code/analyze_city.py && python city/code/make_city_tex.py
 ```
 
-Score files (`.npz`) are not in the repository because of their size; rerunning regenerates them.
+Score files (`.npz`) are not in git because of their size; rerunning regenerates them.
+
+## PyCharm
+
+Open the repository folder in PyCharm (File > Open). The `.idea/` folder adds seven run configurations: a quick check, all VeReMi runs, VeReMi tables and figures, city tables, city LaTeX tables and figure, and one city run. Set the project interpreter to an environment with `requirements.txt` installed, and point `AMIN_DIR` in the configurations at your AMIN clone if it is not in `./amin_src`.

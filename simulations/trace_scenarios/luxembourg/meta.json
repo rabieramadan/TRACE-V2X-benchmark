@@ -1,0 +1,20 @@
+{
+  "city": "luxembourg",
+  "source": "LuST (Codeca et al. 2017), nano cut shipped with F2MD",
+  "conv_boundary": [
+    6035.21,
+    4144.26,
+    7400.06,
+    5480.06
+  ],
+  "roi": null,
+  "roi_score": null,
+  "n_tls_in_roi": 5,
+  "n_signal_links_in_roi": 58,
+  "building_types": [
+    "building"
+  ],
+  "no_radio_vtypes": [],
+  "step_length": 0.1,
+  "penetration": 1.0
+}

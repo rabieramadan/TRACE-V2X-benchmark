@@ -1,0 +1,18 @@
+{
+  "city": "bologna",
+  "source": "Bologna Acosta+Pasubio 'joined' (Bieker et al. 2015), github.com/DLR-TS/sumo-scenarios",
+  "conv_boundary": [
+    0.0,
+    0.0,
+    2164.41,
+    1916.15
+  ],
+  "roi": null,
+  "roi_score": null,
+  "n_tls_in_roi": 13,
+  "n_signal_links_in_roi": 244,
+  "building_types": [],
+  "no_radio_vtypes": [],
+  "step_length": 1.0,
+  "penetration": 0.15
+}

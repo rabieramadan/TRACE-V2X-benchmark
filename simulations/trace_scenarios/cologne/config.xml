@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <AnalogueModels>
+        <AnalogueModel type="SimplePathlossModel" thresholding="true">
+            <parameter name="alpha" type="double" value="2.0"/>
+        </AnalogueModel>
+        <AnalogueModel type="SimpleObstacleShadowing" thresholding="true">
+            <obstacles>
+                <type id="building.apartments" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.brewery" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.cathedral" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.chapel" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.church" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.commercial" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.construction" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.convent;monastery" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.dormitory" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.farm_auxiliary" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.garage" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.garages" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.hotel" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.house" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.monastery" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.museum" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.office" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.place_of_worship" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.residential" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.roof" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.school" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.semi" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.semidetached_house" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.skyscraper" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.terrace" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.theatre" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.train_station" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.university" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.warehouse" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.workshop" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.yes" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.yes;church" db-per-cut="9" db-per-meter="0.4" />
+            </obstacles>
+        </AnalogueModel>
+    </AnalogueModels>
+    <Decider type="Decider80211p">
+        <parameter name="centerFrequency" type="double" value="5.890e9"/>
+    </Decider>
+</root>

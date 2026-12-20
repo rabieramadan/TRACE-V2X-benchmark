@@ -1,0 +1,27 @@
+{
+ "city": "muscat",
+ "source": "OpenStreetMap (ODbL) via Geofabrik gcc-states 2026-12-16; synthetic demand (randomTrips)",
+ "conv_boundary": [
+  0.0,
+  0.0,
+  5085.72,
+  6595.56
+ ],
+ "roi": [
+  1679.0,
+  2392.0,
+  3179.0,
+  3892.0
+ ],
+ "roi_score": null,
+ "n_tls_in_roi": 15,
+ "n_signal_links_in_roi": 196,
+ "building_types": [
+  "building"
+ ],
+ "no_radio_vtypes": [],
+ "step_length": 1.0,
+ "penetration": 0.15,
+ "warmup": 1800,
+ "demand": "randomTrips period 1.0 s, fringe-factor 10, min-distance 600 m, seed 42, departures 0-5000 s"
+}

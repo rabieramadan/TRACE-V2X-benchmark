@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <AnalogueModels>
+        <AnalogueModel type="SimplePathlossModel" thresholding="true">
+            <parameter name="alpha" type="double" value="2.0"/>
+        </AnalogueModel>
+        <AnalogueModel type="SimpleObstacleShadowing" thresholding="true">
+            <obstacles>
+                <type id="building.castle" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.church" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.fort" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.industrial" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.public" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.sports_hall" db-per-cut="9" db-per-meter="0.4" />
+                <type id="building.yes" db-per-cut="9" db-per-meter="0.4" />
+            </obstacles>
+        </AnalogueModel>
+    </AnalogueModels>
+    <Decider type="Decider80211p">
+        <parameter name="centerFrequency" type="double" value="5.890e9"/>
+    </Decider>
+</root>

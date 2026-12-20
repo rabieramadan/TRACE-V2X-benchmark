@@ -1,0 +1,23 @@
+c5 xcity:muscat,sage,0 xcity:muscat,sage,1 xcity:muscat,sage,2
+c5 xcity:muscat,gat,0 xcity:muscat,gat,1 xcity:muscat,gat,2
+c5 city:muscat,sage,0 city:muscat,sage,1 city:muscat,sage,2 city:muscat,sage,3 city:muscat,sage,4
+c5 city:muscat,gat,0 city:muscat,gat,1 city:muscat,gat,2 city:muscat,gat,3 city:muscat,gat,4
+c6 city:muscat,sage,0 city:muscat,sage,1 city:muscat,sage,2
+c3 xcity:monaco,sage,0 xcity:monaco,sage,1 xcity:monaco,sage,2 --feats mobility+crypto+protocol
+c3 xcity:cologne,sage,0 xcity:cologne,sage,1 xcity:cologne,sage,2 --feats mobility+crypto+protocol
+c5 xcity:muscat,logreg,0 xcity:muscat,logreg,1 xcity:muscat,logreg,2
+c5 xcity:muscat,mlp,0 xcity:muscat,mlp,1 xcity:muscat,mlp,2
+c5 xcity:muscat,lgbm,0 xcity:muscat,lgbm,1 xcity:muscat,lgbm,2
+c5 xcity:muscat,lgbm_g,0 xcity:muscat,lgbm_g,1 xcity:muscat,lgbm_g,2
+c5 city:muscat,logreg,0 city:muscat,logreg,1 city:muscat,logreg,2 city:muscat,logreg,3 city:muscat,logreg,4
+c5 city:muscat,mlp,0 city:muscat,mlp,1 city:muscat,mlp,2 city:muscat,mlp,3 city:muscat,mlp,4
+c5 city:muscat,lgbm,0 city:muscat,lgbm,1 city:muscat,lgbm,2 city:muscat,lgbm,3 city:muscat,lgbm,4
+c5 city:muscat,lgbm_g,0 city:muscat,lgbm_g,1 city:muscat,lgbm_g,2 city:muscat,lgbm_g,3 city:muscat,lgbm_g,4
+c6 city:muscat,lgbm,0 city:muscat,lgbm,1 city:muscat,lgbm,2
+c6 city:muscat,lgbm_g,0 city:muscat,lgbm_g,1 city:muscat,lgbm_g,2
+c6 xcity:muscat,lgbm,0 xcity:muscat,lgbm,1 xcity:muscat,lgbm,2
+c6 xcity:muscat,lgbm_g,0 xcity:muscat,lgbm_g,1 xcity:muscat,lgbm_g,2
+c3 xcity:monaco,mlp,0 xcity:monaco,mlp,1 xcity:monaco,mlp,2 --feats mobility+crypto+protocol
+c3 xcity:monaco,lgbm,0 xcity:monaco,lgbm,1 xcity:monaco,lgbm,2 --feats mobility+crypto+protocol
+c3 xcity:cologne,mlp,0 xcity:cologne,mlp,1 xcity:cologne,mlp,2 --feats mobility+crypto+protocol
+c3 xcity:cologne,lgbm,0 xcity:cologne,lgbm,1 xcity:cologne,lgbm,2 --feats mobility+crypto+protocol

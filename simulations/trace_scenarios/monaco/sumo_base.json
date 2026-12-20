@@ -1,0 +1,42 @@
+{
+  "net": "/home/claude/src/MoSTScenario/scenario/in/most.net.xml",
+  "routes": [
+    "/home/claude/src/MoSTScenario/scenario/in/route/most.buses.flows.xml",
+    "/home/claude/src/MoSTScenario/scenario/in/route/most.trains.flows.xml",
+    "/home/claude/src/MoSTScenario/scenario/in/route/most.pedestrian.rou.xml",
+    "/home/claude/src/MoSTScenario/scenario/in/route/most.commercial.rou.xml",
+    "/home/claude/src/MoSTScenario/scenario/in/route/most.special.rou.xml",
+    "/home/claude/src/MoSTScenario/scenario/in/route/most.highway.flows.xml"
+  ],
+  "adds": [
+    "/home/claude/src/MoSTScenario/scenario/in/add/most.busstops.add.xml",
+    "/home/claude/src/MoSTScenario/scenario/in/add/most.trainstops.add.xml",
+    "/home/claude/src/MoSTScenario/scenario/in/add/most.parking.allvisible.add.xml",
+    "/home/claude/src/MoSTScenario/scenario/in/add/basic.vType.xml"
+  ],
+  "poly": "/home/claude/src/MoSTScenario/scenario/in/add/most.poly.xml",
+  "options": {
+    "ignore-route-errors": "true",
+    "lateral-resolution": "0.3",
+    "ignore-junction-blocker": "30",
+    "collision.action": "none",
+    "time-to-teleport": "120",
+    "max-depart-delay": "900",
+    "time-to-impatience": "30",
+    "pedestrian.model": "striping",
+    "persontrip.transfer.car-walk": "parkingAreas,ptStops",
+    "device.rerouting.probability": "1",
+    "device.rerouting.period": "300",
+    "device.rerouting.pre-period": "300",
+    "default.emergencydecel": "decel"
+  },
+  "step": 0.25,
+  "tls_in_roi": [
+    "138808",
+    "140144",
+    "142742",
+    "143517",
+    "146732",
+    "cluster_135794_135910"
+  ]
+}

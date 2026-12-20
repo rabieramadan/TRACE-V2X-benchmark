@@ -1,0 +1,25 @@
+{
+ "name": "c3-mobility+crypto+protocol",
+ "protocol": "xcity:bologna",
+ "model": "gat",
+ "seed": 2,
+ "info": {
+  "train_s": 475.7088143825531,
+  "epochs": 19,
+  "infer_us_per_node": 20.24062709100552,
+  "params": 22209
+ },
+ "test": {
+  "F1": 0.9791082421235742,
+  "precision": 0.9953209723199098,
+  "recall": 0.9634152229754525,
+  "AUROC": 0.9963164284616677,
+  "AUPRC": 0.997679098161715,
+  "TPR@1%FPR": 0.9662929486065241,
+  "ECE": 0.01716669222702051,
+  "threshold": 0.32647755146026625,
+  "n": 353313,
+  "pos_rate": 0.5861884504674325
+ },
+ "n_train": 456102
+}

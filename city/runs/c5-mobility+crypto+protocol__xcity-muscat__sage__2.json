@@ -1,0 +1,25 @@
+{
+ "name": "c5-mobility+crypto+protocol",
+ "protocol": "xcity:muscat",
+ "model": "sage",
+ "seed": 2,
+ "info": {
+  "train_s": 254.56782174110413,
+  "epochs": 20,
+  "infer_us_per_node": 7.811817490973704,
+  "params": 21953
+ },
+ "test": {
+  "F1": 0.9756587615283268,
+  "precision": 0.9964844998402045,
+  "recall": 0.955685686170127,
+  "AUROC": 0.9970001752810876,
+  "AUPRC": 0.9981363188062353,
+  "TPR@1%FPR": 0.9601622868573456,
+  "ECE": 0.018868613166506176,
+  "threshold": 0.46259200572967574,
+  "n": 206446,
+  "pos_rate": 0.6005347645389109
+ },
+ "n_train": 706271
+}

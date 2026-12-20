@@ -1,0 +1,122 @@
+c3 city:luxembourg,gat,0 city:luxembourg,gat,1 city:luxembourg,gat,2 city:luxembourg,gat,3 city:luxembourg,gat,4
+c3 city:monaco,gat,0 city:monaco,gat,1 city:monaco,gat,2 city:monaco,gat,3 city:monaco,gat,4
+c3 city:bologna,gat,0 city:bologna,gat,1 city:bologna,gat,2 city:bologna,gat,3 city:bologna,gat,4
+c3 city:cologne,gat,0 city:cologne,gat,1 city:cologne,gat,2 city:cologne,gat,3 city:cologne,gat,4
+c3 xcity:luxembourg,gat,0 xcity:luxembourg,gat,1 xcity:luxembourg,gat,2
+c3 xcity:monaco,gat,0 xcity:monaco,gat,1 xcity:monaco,gat,2
+c3 xcity:bologna,gat,0 xcity:bologna,gat,1 xcity:bologna,gat,2
+c3 xcity:cologne,gat,0 xcity:cologne,gat,1 xcity:cologne,gat,2
+c3 chrono,gat,0 chrono,gat,1 chrono,gat,2
+c3 random,gat,0 random,gat,1 random,gat,2
+c3 pseudo,gat,0 pseudo,gat,1 pseudo,gat,2
+c3 lofo:position,gat,0 lofo:position,gat,1 lofo:position,gat,2
+c3 lofo:speed,gat,0 lofo:speed,gat,1 lofo:speed,gat,2
+c3 lofo:behaviour,gat,0 lofo:behaviour,gat,1 lofo:behaviour,gat,2
+c3 lofo:replay_delay,gat,0 lofo:replay_delay,gat,1 lofo:replay_delay,gat,2
+c3 lofo:dos,gat,0 lofo:dos,gat,1 lofo:dos,gat,2
+c3 lofo:sybil,gat,0 lofo:sybil,gat,1 lofo:sybil,gat,2
+c3 city:luxembourg,sage,0 city:luxembourg,sage,1 city:luxembourg,sage,2 city:luxembourg,sage,3 city:luxembourg,sage,4
+c3 city:monaco,sage,0 city:monaco,sage,1 city:monaco,sage,2 city:monaco,sage,3 city:monaco,sage,4
+c3 city:bologna,sage,0 city:bologna,sage,1 city:bologna,sage,2 city:bologna,sage,3 city:bologna,sage,4
+c3 city:cologne,sage,0 city:cologne,sage,1 city:cologne,sage,2 city:cologne,sage,3 city:cologne,sage,4
+c3 xcity:luxembourg,sage,0 xcity:luxembourg,sage,1 xcity:luxembourg,sage,2
+c3 xcity:monaco,sage,0 xcity:monaco,sage,1 xcity:monaco,sage,2
+c3 xcity:bologna,sage,0 xcity:bologna,sage,1 xcity:bologna,sage,2
+c3 xcity:cologne,sage,0 xcity:cologne,sage,1 xcity:cologne,sage,2
+c3 chrono,sage,0 chrono,sage,1 chrono,sage,2
+c3 random,sage,0 random,sage,1 random,sage,2
+c3 pseudo,sage,0 pseudo,sage,1 pseudo,sage,2
+c3 lofo:position,sage,0 lofo:position,sage,1 lofo:position,sage,2
+c3 lofo:speed,sage,0 lofo:speed,sage,1 lofo:speed,sage,2
+c3 lofo:behaviour,sage,0 lofo:behaviour,sage,1 lofo:behaviour,sage,2
+c3 lofo:replay_delay,sage,0 lofo:replay_delay,sage,1 lofo:replay_delay,sage,2
+c3 lofo:dos,sage,0 lofo:dos,sage,1 lofo:dos,sage,2
+c3 lofo:sybil,sage,0 lofo:sybil,sage,1 lofo:sybil,sage,2
+c2 city:luxembourg,sage,0 city:luxembourg,sage,1 city:luxembourg,sage,2
+c2 city:monaco,sage,0 city:monaco,sage,1 city:monaco,sage,2
+c2 city:bologna,sage,0 city:bologna,sage,1 city:bologna,sage,2
+c2 city:cologne,sage,0 city:cologne,sage,1 city:cologne,sage,2
+c3 city:luxembourg,logreg,0 city:luxembourg,logreg,1 city:luxembourg,logreg,2 city:luxembourg,logreg,3 city:luxembourg,logreg,4
+c3 city:luxembourg,mlp,0 city:luxembourg,mlp,1 city:luxembourg,mlp,2 city:luxembourg,mlp,3 city:luxembourg,mlp,4
+c3 city:luxembourg,lgbm,0 city:luxembourg,lgbm,1 city:luxembourg,lgbm,2 city:luxembourg,lgbm,3 city:luxembourg,lgbm,4
+c3 city:luxembourg,lgbm_g,0 city:luxembourg,lgbm_g,1 city:luxembourg,lgbm_g,2 city:luxembourg,lgbm_g,3 city:luxembourg,lgbm_g,4
+c3 city:monaco,logreg,0 city:monaco,logreg,1 city:monaco,logreg,2 city:monaco,logreg,3 city:monaco,logreg,4
+c3 city:monaco,mlp,0 city:monaco,mlp,1 city:monaco,mlp,2 city:monaco,mlp,3 city:monaco,mlp,4
+c3 city:monaco,lgbm,0 city:monaco,lgbm,1 city:monaco,lgbm,2 city:monaco,lgbm,3 city:monaco,lgbm,4
+c3 city:monaco,lgbm_g,0 city:monaco,lgbm_g,1 city:monaco,lgbm_g,2 city:monaco,lgbm_g,3 city:monaco,lgbm_g,4
+c3 city:bologna,logreg,0 city:bologna,logreg,1 city:bologna,logreg,2 city:bologna,logreg,3 city:bologna,logreg,4
+c3 city:bologna,mlp,0 city:bologna,mlp,1 city:bologna,mlp,2 city:bologna,mlp,3 city:bologna,mlp,4
+c3 city:bologna,lgbm,0 city:bologna,lgbm,1 city:bologna,lgbm,2 city:bologna,lgbm,3 city:bologna,lgbm,4
+c3 city:bologna,lgbm_g,0 city:bologna,lgbm_g,1 city:bologna,lgbm_g,2 city:bologna,lgbm_g,3 city:bologna,lgbm_g,4
+c3 city:cologne,logreg,0 city:cologne,logreg,1 city:cologne,logreg,2 city:cologne,logreg,3 city:cologne,logreg,4
+c3 city:cologne,mlp,0 city:cologne,mlp,1 city:cologne,mlp,2 city:cologne,mlp,3 city:cologne,mlp,4
+c3 city:cologne,lgbm,0 city:cologne,lgbm,1 city:cologne,lgbm,2 city:cologne,lgbm,3 city:cologne,lgbm,4
+c3 city:cologne,lgbm_g,0 city:cologne,lgbm_g,1 city:cologne,lgbm_g,2 city:cologne,lgbm_g,3 city:cologne,lgbm_g,4
+c3 xcity:luxembourg,logreg,0 xcity:luxembourg,logreg,1 xcity:luxembourg,logreg,2
+c3 xcity:luxembourg,mlp,0 xcity:luxembourg,mlp,1 xcity:luxembourg,mlp,2
+c3 xcity:luxembourg,lgbm,0 xcity:luxembourg,lgbm,1 xcity:luxembourg,lgbm,2
+c3 xcity:luxembourg,lgbm_g,0 xcity:luxembourg,lgbm_g,1 xcity:luxembourg,lgbm_g,2
+c3 xcity:monaco,logreg,0 xcity:monaco,logreg,1 xcity:monaco,logreg,2
+c3 xcity:monaco,mlp,0 xcity:monaco,mlp,1 xcity:monaco,mlp,2
+c3 xcity:monaco,lgbm,0 xcity:monaco,lgbm,1 xcity:monaco,lgbm,2
+c3 xcity:monaco,lgbm_g,0 xcity:monaco,lgbm_g,1 xcity:monaco,lgbm_g,2
+c3 xcity:bologna,logreg,0 xcity:bologna,logreg,1 xcity:bologna,logreg,2
+c3 xcity:bologna,mlp,0 xcity:bologna,mlp,1 xcity:bologna,mlp,2
+c3 xcity:bologna,lgbm,0 xcity:bologna,lgbm,1 xcity:bologna,lgbm,2
+c3 xcity:bologna,lgbm_g,0 xcity:bologna,lgbm_g,1 xcity:bologna,lgbm_g,2
+c3 xcity:cologne,logreg,0 xcity:cologne,logreg,1 xcity:cologne,logreg,2
+c3 xcity:cologne,mlp,0 xcity:cologne,mlp,1 xcity:cologne,mlp,2
+c3 xcity:cologne,lgbm,0 xcity:cologne,lgbm,1 xcity:cologne,lgbm,2
+c3 xcity:cologne,lgbm_g,0 xcity:cologne,lgbm_g,1 xcity:cologne,lgbm_g,2
+c3 chrono,logreg,0 chrono,logreg,1 chrono,logreg,2
+c3 chrono,mlp,0 chrono,mlp,1 chrono,mlp,2
+c3 chrono,lgbm,0 chrono,lgbm,1 chrono,lgbm,2
+c3 chrono,lgbm_g,0 chrono,lgbm_g,1 chrono,lgbm_g,2
+c3 random,logreg,0 random,logreg,1 random,logreg,2
+c3 random,mlp,0 random,mlp,1 random,mlp,2
+c3 random,lgbm,0 random,lgbm,1 random,lgbm,2
+c3 random,lgbm_g,0 random,lgbm_g,1 random,lgbm_g,2
+c3 pseudo,logreg,0 pseudo,logreg,1 pseudo,logreg,2
+c3 pseudo,mlp,0 pseudo,mlp,1 pseudo,mlp,2
+c3 pseudo,lgbm,0 pseudo,lgbm,1 pseudo,lgbm,2
+c3 pseudo,lgbm_g,0 pseudo,lgbm_g,1 pseudo,lgbm_g,2
+c3 lofo:position,logreg,0 lofo:position,logreg,1 lofo:position,logreg,2
+c3 lofo:position,mlp,0 lofo:position,mlp,1 lofo:position,mlp,2
+c3 lofo:position,lgbm,0 lofo:position,lgbm,1 lofo:position,lgbm,2
+c3 lofo:position,lgbm_g,0 lofo:position,lgbm_g,1 lofo:position,lgbm_g,2
+c3 lofo:speed,logreg,0 lofo:speed,logreg,1 lofo:speed,logreg,2
+c3 lofo:speed,mlp,0 lofo:speed,mlp,1 lofo:speed,mlp,2
+c3 lofo:speed,lgbm,0 lofo:speed,lgbm,1 lofo:speed,lgbm,2
+c3 lofo:speed,lgbm_g,0 lofo:speed,lgbm_g,1 lofo:speed,lgbm_g,2
+c3 lofo:behaviour,logreg,0 lofo:behaviour,logreg,1 lofo:behaviour,logreg,2
+c3 lofo:behaviour,mlp,0 lofo:behaviour,mlp,1 lofo:behaviour,mlp,2
+c3 lofo:behaviour,lgbm,0 lofo:behaviour,lgbm,1 lofo:behaviour,lgbm,2
+c3 lofo:behaviour,lgbm_g,0 lofo:behaviour,lgbm_g,1 lofo:behaviour,lgbm_g,2
+c3 lofo:replay_delay,logreg,0 lofo:replay_delay,logreg,1 lofo:replay_delay,logreg,2
+c3 lofo:replay_delay,mlp,0 lofo:replay_delay,mlp,1 lofo:replay_delay,mlp,2
+c3 lofo:replay_delay,lgbm,0 lofo:replay_delay,lgbm,1 lofo:replay_delay,lgbm,2
+c3 lofo:replay_delay,lgbm_g,0 lofo:replay_delay,lgbm_g,1 lofo:replay_delay,lgbm_g,2
+c3 lofo:dos,logreg,0 lofo:dos,logreg,1 lofo:dos,logreg,2
+c3 lofo:dos,mlp,0 lofo:dos,mlp,1 lofo:dos,mlp,2
+c3 lofo:dos,lgbm,0 lofo:dos,lgbm,1 lofo:dos,lgbm,2
+c3 lofo:dos,lgbm_g,0 lofo:dos,lgbm_g,1 lofo:dos,lgbm_g,2
+c3 lofo:sybil,logreg,0 lofo:sybil,logreg,1 lofo:sybil,logreg,2
+c3 lofo:sybil,mlp,0 lofo:sybil,mlp,1 lofo:sybil,mlp,2
+c3 lofo:sybil,lgbm,0 lofo:sybil,lgbm,1 lofo:sybil,lgbm,2
+c3 lofo:sybil,lgbm_g,0 lofo:sybil,lgbm_g,1 lofo:sybil,lgbm_g,2
+c2 city:luxembourg,lgbm,0 city:luxembourg,lgbm,1 city:luxembourg,lgbm,2
+c2 city:luxembourg,lgbm_g,0 city:luxembourg,lgbm_g,1 city:luxembourg,lgbm_g,2
+c2 city:monaco,lgbm,0 city:monaco,lgbm,1 city:monaco,lgbm,2
+c2 city:monaco,lgbm_g,0 city:monaco,lgbm_g,1 city:monaco,lgbm_g,2
+c2 city:bologna,lgbm,0 city:bologna,lgbm,1 city:bologna,lgbm,2
+c2 city:bologna,lgbm_g,0 city:bologna,lgbm_g,1 city:bologna,lgbm_g,2
+c2 city:cologne,lgbm,0 city:cologne,lgbm,1 city:cologne,lgbm,2
+c2 city:cologne,lgbm_g,0 city:cologne,lgbm_g,1 city:cologne,lgbm_g,2
+c2 xcity:luxembourg,lgbm,0 xcity:luxembourg,lgbm,1 xcity:luxembourg,lgbm,2
+c2 xcity:luxembourg,lgbm_g,0 xcity:luxembourg,lgbm_g,1 xcity:luxembourg,lgbm_g,2
+c2 xcity:monaco,lgbm,0 xcity:monaco,lgbm,1 xcity:monaco,lgbm,2
+c2 xcity:monaco,lgbm_g,0 xcity:monaco,lgbm_g,1 xcity:monaco,lgbm_g,2
+c2 xcity:bologna,lgbm,0 xcity:bologna,lgbm,1 xcity:bologna,lgbm,2
+c2 xcity:bologna,lgbm_g,0 xcity:bologna,lgbm_g,1 xcity:bologna,lgbm_g,2
+c2 xcity:cologne,lgbm,0 xcity:cologne,lgbm,1 xcity:cologne,lgbm,2
+c2 xcity:cologne,lgbm_g,0 xcity:cologne,lgbm_g,1 xcity:cologne,lgbm_g,2

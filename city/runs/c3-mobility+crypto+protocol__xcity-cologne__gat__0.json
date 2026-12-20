@@ -1,0 +1,25 @@
+{
+ "name": "c3-mobility+crypto+protocol",
+ "protocol": "xcity:cologne",
+ "model": "gat",
+ "seed": 0,
+ "info": {
+  "train_s": 500.3635513782501,
+  "epochs": 20,
+  "infer_us_per_node": 21.403105814022855,
+  "params": 22209
+ },
+ "test": {
+  "F1": 0.9512482485500655,
+  "precision": 0.9304294381220508,
+  "recall": 0.973020044474163,
+  "AUROC": 0.9932126460911893,
+  "AUPRC": 0.9949823166401686,
+  "TPR@1%FPR": 0.9299402346038016,
+  "ECE": 0.02772192792758721,
+  "threshold": 0.38881738632917406,
+  "n": 349560,
+  "pos_rate": 0.5518966700995537
+ },
+ "n_train": 466380
+}

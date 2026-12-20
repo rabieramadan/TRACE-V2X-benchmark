@@ -12,3 +12,7 @@ code/logs/
 *.blg
 *.out
 .DS_Store
+city/cache/
+city/logs/
+data/city_graphs/
+.idea/workspace.xml

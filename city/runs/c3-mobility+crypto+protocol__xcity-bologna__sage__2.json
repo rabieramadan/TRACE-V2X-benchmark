@@ -1,0 +1,25 @@
+{
+ "name": "c3-mobility+crypto+protocol",
+ "protocol": "xcity:bologna",
+ "model": "sage",
+ "seed": 2,
+ "info": {
+  "train_s": 200.87222290039062,
+  "epochs": 20,
+  "infer_us_per_node": 7.103093444588778,
+  "params": 21953
+ },
+ "test": {
+  "F1": 0.9830486253411155,
+  "precision": 0.988646130405907,
+  "recall": 0.9775141472082198,
+  "AUROC": 0.9980974191660187,
+  "AUPRC": 0.9987499400570066,
+  "TPR@1%FPR": 0.9744819128184329,
+  "ECE": 0.007123968520704476,
+  "threshold": 0.5451568546891213,
+  "n": 353313,
+  "pos_rate": 0.5861884504674325
+ },
+ "n_train": 456102
+}

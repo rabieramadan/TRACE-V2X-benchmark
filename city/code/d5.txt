@@ -1,0 +1,1 @@
+luxembourg=../../data/city_graphs/luxembourg_v3.pt monaco=../../data/city_graphs/monaco_v3.pt bologna=../../data/city_graphs/bologna_v3.pt cologne=../../data/city_graphs/cologne_v3.pt muscat=../../data/city_graphs/muscat_v3.pt

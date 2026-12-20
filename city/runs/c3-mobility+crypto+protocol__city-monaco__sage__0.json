@@ -1,0 +1,25 @@
+{
+ "name": "c3-mobility+crypto+protocol",
+ "protocol": "city:monaco",
+ "model": "sage",
+ "seed": 0,
+ "info": {
+  "train_s": 39.193750619888306,
+  "epochs": 20,
+  "infer_us_per_node": 8.684661535130275,
+  "params": 21953
+ },
+ "test": {
+  "F1": 0.9726902634852426,
+  "precision": 0.9793908340449758,
+  "recall": 0.9660807547593643,
+  "AUROC": 0.9951254238096864,
+  "AUPRC": 0.996698218301102,
+  "TPR@1%FPR": 0.9524625147413939,
+  "ECE": 0.012587787999007328,
+  "threshold": 0.6611658030748365,
+  "n": 63145,
+  "pos_rate": 0.5640034840446592
+ },
+ "n_train": 96460
+}

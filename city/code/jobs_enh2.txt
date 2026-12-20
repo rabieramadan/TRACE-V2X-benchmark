@@ -1,0 +1,43 @@
+c3 xcity:luxembourg,gat,0 xcity:luxembourg,gat,1 xcity:luxembourg,gat,2 --feats mobility+crypto+protocol
+c3 xcity:luxembourg,gat_rl,0 xcity:luxembourg,gat_rl,1 xcity:luxembourg,gat_rl,2
+c3 city:luxembourg,sage,0 city:luxembourg,sage,1 city:luxembourg,gat,0 city:luxembourg,gat,1 --feats mobility+crypto+protocol
+c3 city:luxembourg,sage_rl,0 city:luxembourg,sage_rl,1 city:luxembourg,gat_rl,0 city:luxembourg,gat_rl,1
+c3 xcity:monaco,gat,0 xcity:monaco,gat,1 xcity:monaco,gat,2 --feats mobility+crypto+protocol
+c3 xcity:monaco,gat_rl,0 xcity:monaco,gat_rl,1 xcity:monaco,gat_rl,2
+c3 city:monaco,sage,0 city:monaco,sage,1 city:monaco,gat,0 city:monaco,gat,1 --feats mobility+crypto+protocol
+c3 city:monaco,sage_rl,0 city:monaco,sage_rl,1 city:monaco,gat_rl,0 city:monaco,gat_rl,1
+c3 xcity:bologna,gat,0 xcity:bologna,gat,1 xcity:bologna,gat,2 --feats mobility+crypto+protocol
+c3 xcity:bologna,gat_rl,0 xcity:bologna,gat_rl,1 xcity:bologna,gat_rl,2
+c3 city:bologna,sage,0 city:bologna,sage,1 city:bologna,gat,0 city:bologna,gat,1 --feats mobility+crypto+protocol
+c3 city:bologna,sage_rl,0 city:bologna,sage_rl,1 city:bologna,gat_rl,0 city:bologna,gat_rl,1
+c3 xcity:cologne,gat,0 xcity:cologne,gat,1 xcity:cologne,gat,2 --feats mobility+crypto+protocol
+c3 xcity:cologne,gat_rl,0 xcity:cologne,gat_rl,1 xcity:cologne,gat_rl,2
+c3 city:cologne,sage,0 city:cologne,sage,1 city:cologne,gat,0 city:cologne,gat,1 --feats mobility+crypto+protocol
+c3 city:cologne,sage_rl,0 city:cologne,sage_rl,1 city:cologne,gat_rl,0 city:cologne,gat_rl,1
+c5 xcity:muscat,gat,0 xcity:muscat,gat,1 xcity:muscat,gat,2 --feats mobility+crypto+protocol
+c5 xcity:muscat,gat_rl,0 xcity:muscat,gat_rl,1 xcity:muscat,gat_rl,2
+c5 city:muscat,sage,0 city:muscat,sage,1 city:muscat,gat,0 city:muscat,gat,1 --feats mobility+crypto+protocol
+c5 city:muscat,sage_rl,0 city:muscat,sage_rl,1 city:muscat,gat_rl,0 city:muscat,gat_rl,1
+c3 xcity:luxembourg,sage,0 xcity:luxembourg,sage,1 xcity:luxembourg,sage,2 --feats mobility+crypto+protocol
+c3 xcity:luxembourg,sage_rl,0 xcity:luxembourg,sage_rl,1 xcity:luxembourg,sage_rl,2
+c3 xcity:monaco,sage,0 xcity:monaco,sage,1 xcity:monaco,sage,2 --feats mobility+crypto+protocol
+c3 xcity:monaco,sage_rl,0 xcity:monaco,sage_rl,1 xcity:monaco,sage_rl,2
+c3 xcity:bologna,sage,0 xcity:bologna,sage,1 xcity:bologna,sage,2 --feats mobility+crypto+protocol
+c3 xcity:bologna,sage_rl,0 xcity:bologna,sage_rl,1 xcity:bologna,sage_rl,2
+c3 xcity:cologne,sage,0 xcity:cologne,sage,1 xcity:cologne,sage,2 --feats mobility+crypto+protocol
+c3 xcity:cologne,sage_rl,0 xcity:cologne,sage_rl,1 xcity:cologne,sage_rl,2
+c5 xcity:muscat,sage,0 xcity:muscat,sage,1 xcity:muscat,sage,2 --feats mobility+crypto+protocol
+c5 xcity:muscat,sage_rl,0 xcity:muscat,sage_rl,1 xcity:muscat,sage_rl,2
+c3 xcity:monaco,sage_cn,0 xcity:monaco,sage_cn,1 xcity:monaco,sage_cn,2
+c3 xcity:luxembourg,mlp,0 xcity:luxembourg,mlp,1 xcity:luxembourg,mlp,2 --feats mobility+crypto+protocol
+c3 xcity:luxembourg,mlp_rl,0 xcity:luxembourg,mlp_rl,1 xcity:luxembourg,mlp_rl,2
+c3 xcity:monaco,mlp,0 xcity:monaco,mlp,1 xcity:monaco,mlp,2 --feats mobility+crypto+protocol
+c3 xcity:monaco,mlp_rl,0 xcity:monaco,mlp_rl,1 xcity:monaco,mlp_rl,2
+c3 xcity:bologna,mlp,0 xcity:bologna,mlp,1 xcity:bologna,mlp,2 --feats mobility+crypto+protocol
+c3 xcity:bologna,mlp_rl,0 xcity:bologna,mlp_rl,1 xcity:bologna,mlp_rl,2
+c3 xcity:cologne,mlp,0 xcity:cologne,mlp,1 xcity:cologne,mlp,2 --feats mobility+crypto+protocol
+c3 xcity:cologne,mlp_rl,0 xcity:cologne,mlp_rl,1 xcity:cologne,mlp_rl,2
+c5 xcity:muscat,mlp,0 xcity:muscat,mlp,1 xcity:muscat,mlp,2 --feats mobility+crypto+protocol
+c5 xcity:muscat,mlp_rl,0 xcity:muscat,mlp_rl,1 xcity:muscat,mlp_rl,2
+c3 xcity:monaco,mlp_cn,0 xcity:monaco,mlp_cn,1 xcity:monaco,mlp_cn,2
+c3 xcity:monaco,mlp_wn,0 xcity:monaco,mlp_wn,1 xcity:monaco,mlp_wn,2

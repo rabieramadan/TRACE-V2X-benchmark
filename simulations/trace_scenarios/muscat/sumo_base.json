@@ -1,0 +1,31 @@
+{
+  "net": "/home/claude/src/muscat/ruwi.net.xml",
+  "routes": [
+    "/home/claude/src/muscat/ruwi.rou.xml"
+  ],
+  "adds": [],
+  "poly": "/home/claude/src/muscat/ruwi_cut.poly.xml",
+  "options": {
+    "ignore-route-errors": "true",
+    "time-to-teleport": "300",
+    "max-depart-delay": "900"
+  },
+  "step": 1.0,
+  "tls_in_roi": [
+    "218065824",
+    "218065870",
+    "218065883",
+    "409494812",
+    "GS_cluster_409494559_4888644972_4888644973_4888644974",
+    "cluster_1886580624_1886580625_1886580627_418154031_#3more",
+    "cluster_1913647073_4966974772",
+    "cluster_218051837_218051840",
+    "cluster_4370837387_4370837388",
+    "cluster_4890621864_4890621865",
+    "cluster_9644738404_9644738413_9644738426_9644738428",
+    "joinedS_1889490558_1889490568_cluster_409494841_418158167_9644796549",
+    "joinedS_1889490744_1889490750_218543988_418154382_#4more",
+    "joinedS_1913647119_218543977_4890680752_4890680753_#3more",
+    "joinedS_218065832_218065861"
+  ]
+}

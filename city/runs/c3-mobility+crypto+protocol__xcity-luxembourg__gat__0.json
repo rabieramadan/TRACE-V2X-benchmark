@@ -1,0 +1,25 @@
+{
+ "name": "c3-mobility+crypto+protocol",
+ "protocol": "xcity:luxembourg",
+ "model": "gat",
+ "seed": 0,
+ "info": {
+  "train_s": 571.6752369403839,
+  "epochs": 20,
+  "infer_us_per_node": 23.766977743047182,
+  "params": 22209
+ },
+ "test": {
+  "F1": 0.9696629633785957,
+  "precision": 0.9704616075774025,
+  "recall": 0.9688656325920388,
+  "AUROC": 0.9951101307700315,
+  "AUPRC": 0.9962737676964295,
+  "TPR@1%FPR": 0.9551672584563633,
+  "ECE": 0.015427263629339896,
+  "threshold": 0.44623931646347087,
+  "n": 99631,
+  "pos_rate": 0.5370818319599322
+ },
+ "n_train": 621767
+}

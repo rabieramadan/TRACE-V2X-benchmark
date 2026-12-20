@@ -1,0 +1,32 @@
+{
+  "net": "/home/claude/src/sumo-scenarios/bologna/joined/joined_buslanes.net.xml",
+  "routes": [
+    "/home/claude/src/sumo-scenarios/bologna/joined/joined.rou.xml",
+    "/home/claude/src/sumo-scenarios/bologna/joined/joined_busses.rou.xml"
+  ],
+  "adds": [
+    "/home/claude/src/sumo-scenarios/bologna/joined/joined_bus_stops.add.xml",
+    "/home/claude/src/sumo-scenarios/bologna/joined/joined_vtypes.add.xml",
+    "/home/claude/src/sumo-scenarios/bologna/joined/joined_tls.add.xml"
+  ],
+  "poly": null,
+  "options": {
+    "ignore-route-errors": "true"
+  },
+  "step": 1.0,
+  "tls_in_roi": [
+    "209",
+    "210",
+    "218",
+    "219",
+    "220",
+    "221",
+    "230",
+    "231",
+    "232",
+    "233",
+    "235",
+    "273",
+    "282"
+  ]
+}

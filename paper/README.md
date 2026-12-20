@@ -1,5 +1,5 @@
-# TRACE benchmark paper (Overleaf source)
+# TRACE paper (Overleaf source, IEEE TVT format)
 
-Compile with pdfLaTeX + BibTeX (Overleaf default). Main file: main.tex. Sections are in
-front.tex (Introduction, Related Work), model.tex, method.tex and results.tex; the conclusion is in main.tex.
-Figures are PDFs in figures/; figures/make_figures.py regenerates them from results/summary.json of the code package.
+Compile with pdfLaTeX + BibTeX (Overleaf default). Main file: main.tex, class IEEEtran.cls (V1.8b, included).
+Sections: front.tex (Introduction, Related Work), model.tex, method.tex, results.tex, results_city.tex
+(with city_tables.tex); the conclusion and statements are in main.tex. Figures are PDFs in figures/.

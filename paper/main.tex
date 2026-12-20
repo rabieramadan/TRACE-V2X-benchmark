@@ -1,5 +1,5 @@
-\documentclass[journal]{IEEEtran}
-% Overleaf: compile with pdfLaTeX + BibTeX. IEEEtran is available on Overleaf.
+\documentclass[lettersize,journal]{IEEEtran}
+% Overleaf: compile with pdfLaTeX + BibTeX. IEEEtran.cls (V1.8b, from the IEEE template package) is included.
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
@@ -20,16 +20,19 @@
 
 \title{Do We Need Deep Models for V2X Misbehavior Detection? A Leakage-Aware Benchmark of Tree Ensembles and Graph Neural Networks}
 
-\author{Rabie~A.~Ramadan,
+\author{Rabie~A.~Ramadan,~\IEEEmembership{Senior Member,~IEEE,}
         Arash~Heidari,~\IEEEmembership{Member,~IEEE,}
         and~Roberto~Passerone%
 \thanks{R. A. Ramadan and A. Heidari are with the AI Applications Chair, University of Nizwa, Nizwa 616, Sultanate of Oman (e-mail: rabieramadan@unizwa.edu.om; arash\_heidari@ieee.org).}%
 \thanks{A. Heidari and R. Passerone are with the Department of Information Engineering and Computer Science, University of Trento, 38123 Trento, Italy.}}
 
+\markboth{IEEE Transactions on Vehicular Technology, submitted}%
+{Ramadan \MakeLowercase{\textit{et al.}}: A Leakage-Aware Benchmark of Tree Ensembles and Graph Neural Networks for V2X Misbehavior Detection}
+
 \maketitle
 
 \begin{abstract}
-Deep and graph neural detectors of Vehicle-to-Everything (V2X) misbehavior now report F1-scores in the high nineties on the public VeReMi-Extension benchmark, but these results are obtained under random splits, at an attacker share above one half, with pooled metrics and without a strong tree baseline. This paper presents TRACE (Time-, Run- and Attack-Controlled Evaluation), a benchmark protocol that fixes the window graphs and features and varies the split (random, pseudonym-disjoint, chronological, cross-hour and leave-one-attack-family-out), the attacker share and the aggregation of the metrics, and it uses TRACE to compare logistic regression, a multilayer perceptron, LightGBM, LightGBM with fixed graph-context statistics (LightGBM-G), GraphSAGE and a graph attention network (GAT) over five seeds on VeReMi-Extension and VeReMi NextGen, with run-level bootstrap intervals. LightGBM-G is the most accurate detector under every protocol, with an F1-score of 0.980 and a true positive rate of 0.969 at 1\% false positives on the cross-hour split, above GraphSAGE and GAT (0.977) with intervals that exclude zero, and it trains 3.3 times faster than GAT; on VeReMi NextGen, plain LightGBM already matches or exceeds both graph networks. The split protocol changes scores by at most 0.3 points, but three other pitfalls change the conclusions: at a 1\% attacker share and the threshold chosen at the native share, the F1-score falls to 0.759 for LightGBM and 0.593 for GAT; pooled detection rates exceed attack-balanced ones by 3.2 to 4.5 points and hide attacks that no model detects; and when the Sybil family is withheld from training, GAT's detection falls by 26.6 points, against 8.6 for LightGBM. The graph carries useful information, but fixed neighborhood statistics give all of it to a tree ensemble.
+Deep and graph neural detectors of Vehicle-to-Everything (V2X) misbehavior report F1-scores in the high nineties on VeReMi-Extension, but under random splits, an attacker share above one half, pooled metrics and no strong tree baseline. This paper presents TRACE (Time-, Run- and Attack-Controlled Evaluation), a benchmark protocol that fixes the window graphs and features and varies the split, the attacker share and the metric aggregation, and compares logistic regression, a multilayer perceptron, LightGBM, LightGBM with fixed graph-context statistics (LightGBM-G), GraphSAGE and a graph attention network (GAT) on VeReMi-Extension, VeReMi NextGen and new simulations of five cities, Luxembourg, Monaco, Bologna, Cologne and Muscat, built with SUMO, OMNeT++, Veins and F2MD with 19 attack types and radio and traffic-light features. LightGBM-G is the most accurate detector under the random, pseudonym-disjoint, chronological and cross-hour protocols and trains 3.3 times faster than GAT. The split changes F1-scores by at most 0.3 points, but three other pitfalls change the conclusions: at a 1\% attacker share with the native threshold, the F1-score falls to between 0.469 and 0.759; pooled detection rates exceed attack-balanced ones by up to 4.5 points; and withholding Sybil attacks from training costs GAT 26.6 and LightGBM-G 22.5 points of detection, against 8.6 for LightGBM. LightGBM-G also has the highest mean F1-score in each simulated city, and on a withheld published city it keeps a true positive rate of 0.976 at 1\% false positives on average, against 0.741 and 0.739 for GraphSAGE and GAT, which recover most of this loss without radio inputs.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -64,15 +67,24 @@ Intelligent transportation systems, vehicular ad hoc networks, Internet of Vehic
 \input{results}
 
 \section{Conclusion and Future Work}
-This paper presented TRACE, a benchmark protocol for V2X misbehavior detection that fixes the window graphs and features and varies the split, the attacker share and the aggregation of the metrics, and used it to compare six detectors from logistic regression to GAT on VeReMi-Extension and VeReMi NextGen. LightGBM with fixed graph-context statistics was the most accurate detector under every protocol, with an F1-score of 0.980, an AUROC of 0.998 and a TPR@1\%FPR of 0.969 on the cross-hour split, ahead of GraphSAGE and GAT with run-level intervals that exclude zero, and plain LightGBM matched both graph networks on VeReMi NextGen at a tenth of the training time of GAT. The ablation confirmed that the graph adds about 0.3 points to trees and neural networks alike, that kinematic features carry most of the benchmark and that timing features alone solve its flooding attacks. Beyond the ranking, the protocol showed that the attacker share and the threshold, the aggregation over attack types and the presence of every attack family in training change the conclusions of a study far more than the choice of architecture: at a 1\% share the F1-score of the same models spreads over 29 points, three attacks remain undetected by every model behind a pooled score above 0.96, and unseen Sybil variants cost GAT 26.6 points of detection.
+This paper presented TRACE, a benchmark protocol for V2X misbehavior detection that fixes the window graphs and features and varies the split, the attacker share and the aggregation of the metrics, and used it to compare six detectors from logistic regression to GAT on VeReMi-Extension, VeReMi NextGen and simulations of five cities. LightGBM with fixed graph-context statistics was the most accurate detector under the random, pseudonym-disjoint, chronological and cross-hour protocols, with an F1-score of 0.980, an AUROC of 0.998 and a TPR@1\%FPR of 0.969 on the cross-hour split, ahead of GraphSAGE and GAT with run-level intervals that exclude zero, and plain LightGBM matched both graph networks on VeReMi NextGen, while it trained 10.5 times faster than GAT on the cross-hour protocol. The same ranking held within each of the five simulated cities, and across cities the gap widened. Trained on three cities and tested on the fourth, LightGBM-G kept an F1-score of 0.968 and a TPR@1\%FPR of 0.976 on average, while the graph networks and the MLP lost almost all of their low-false-positive detection on Monaco, whose genuine senders have a radio profile unlike that of the training cities (Section~\ref{sec:cities}). Training the graph networks without radio features restored their cross-city detection (TPR@1\%FPR 0.951 to 0.953, worst-city F1-scores 0.955 and 0.956) at a cost of 0.6 to 0.7 points of F1-score within a city, but did not lift them above LightGBM-G. The ablation confirmed that the graph adds about 0.3 points to trees and neural networks alike, that kinematic features carry most of the benchmark and that timing features alone solve its flooding attacks. Beyond the ranking, the protocol showed that the attacker share and the threshold, the aggregation over attack types and the presence of every attack family in training change the conclusions of a study far more than the choice of architecture: at a 1\% share the F1-score of the same models spreads over 29 points, three attacks remain poorly detected by every model behind a pooled score above 0.96, and unseen Sybil variants cost GAT 26.6 points of detection.
 
 \textit{Beyond fixed features.} The detectors here share a feature set designed in advance; a comparison against deep models that learn from raw beacon sequences would test whether representation learning finds evidence that the hand-made features miss, in particular for constant position offsets.
 
-\textit{Label definitions.} The eventual-stop ceiling suggests that run-level labels mark genuine beacons as malicious; relabelling at the message level, from the attack start time, would give a cleaner target for every benchmark built on VeReMi-Extension.
+\textit{Label definitions.} The eventual-stop ceiling suggests that run-level labels mark genuine beacons as malicious; relabeling at the message level, from the attack start time, would give a cleaner target for every benchmark built on VeReMi-Extension.
 
 \textit{Open-world detection.} The loss on unseen Sybil variants calls for detectors that combine a supervised score with a novelty score, evaluated with the leave-one-family-out protocol on more than one run per attack.
 
-\textit{Real traces.} Testing the protocol on field data with real radio effects and realistic attacker shares would show whether the ranking of simulated benchmarks carries over to deployment.
+\textit{Real traces and city adaptation.} The cross-city results show that radio features and thresholds are what moves least well between cities; field data with real radio effects, and methods that recalibrate the threshold and normalize radio features with unlabeled traffic of the new city, would show how much of this loss can be recovered in deployment.
+
+\section*{Acknowledgment}
+AI-assisted tools were used in preparing this paper. Claude (Anthropic) and Grammarly were used to improve the grammar and readability of the manuscript, and Claude was also used to help generate part of the code required for the analysis. The authors reviewed all AI-assisted output and take full responsibility for the content of the paper.
+
+\section*{Competing Interests}
+The authors declare no known competing financial interests or personal relationships that could have influenced the work reported in this paper.
+
+\section*{Code and Data Availability}
+The code, configuration files, stored validation and test scores of every run, processed window tables, and analysis and figure scripts are released with this paper to support reproducibility, together with the multi-city simulation setup described in Section~\ref{sec:cities} (SUMO and OMNeT++ inputs, the Veins/F2MD patch, run scripts, and per-run metadata). They are available in a GitHub repository (\url{https://github.com/rabieramadan/TRACE-V2X-benchmark}), which is currently private and can be shared with reviewers upon request. It will be made public upon acceptance of the paper.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

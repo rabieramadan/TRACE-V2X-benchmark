@@ -1,0 +1,140 @@
+diff --git a/src/veins/modules/application/f2md/F2MDVeinsApp.cc b/src/veins/modules/application/f2md/F2MDVeinsApp.cc
+index 318e0a8..fa20403 100644
+--- a/src/veins/modules/application/f2md/F2MDVeinsApp.cc
++++ b/src/veins/modules/application/f2md/F2MDVeinsApp.cc
+@@ -10,6 +10,7 @@
+  *******************************************************************************/
+ 
+ #include <veins/modules/application/f2md/F2MDVeinsApp.h>
++#include "veins/modules/mac/ieee80211p/Mac1609_4.h"
+ 
+ Define_Module(JosephVeinsApp);
+ 
+@@ -1477,6 +1478,16 @@ void JosephVeinsApp::handlePositionUpdate(cObject* obj)
+     }
+ 
+     if (params.writeVeReMi) {
++        // TRACE extension: channel busy ratio since the previous position update
++        if (Mac1609_4* m = dynamic_cast<Mac1609_4*>(mac)) {
++            simtime_t busy = m->getTotalBusyTimeNow();
++            simtime_t now = simTime();
++            if (traceCbrLastT >= SIMTIME_ZERO && now > traceCbrLastT) {
++                VeReMi.cbr = (busy - traceCbrLastBusy).dbl() / (now - traceCbrLastT).dbl();
++            }
++            traceCbrLastBusy = busy;
++            traceCbrLastT = now;
++        }
+         VeReMi.serializeRawData(&curPosition, &curPositionConfidence, &curSpeed,
+             &curSpeedConfidence, &curHeading, &curHeadingConfidence,
+             &curAccel, &curAccelConfidence);
+diff --git a/src/veins/modules/application/f2md/F2MDVeinsApp.h b/src/veins/modules/application/f2md/F2MDVeinsApp.h
+index 7f0667c..bff7249 100755
+--- a/src/veins/modules/application/f2md/F2MDVeinsApp.h
++++ b/src/veins/modules/application/f2md/F2MDVeinsApp.h
+@@ -116,6 +116,9 @@ static double VeReMiSliceStartTime = 0;
+ 
+ 
+ class JosephVeinsApp: public F2MDBaseApplLayer {
++    simtime_t traceCbrLastT = -1;
++    simtime_t traceCbrLastBusy = SIMTIME_ZERO;
++
+ private:
+     GeneralLib genLib = GeneralLib();
+ public:
+diff --git a/src/veins/modules/application/f2md/mdSupport/VeReMiPrintable.cc b/src/veins/modules/application/f2md/mdSupport/VeReMiPrintable.cc
+index 483167a..8c78714 100755
+--- a/src/veins/modules/application/f2md/mdSupport/VeReMiPrintable.cc
++++ b/src/veins/modules/application/f2md/mdSupport/VeReMiPrintable.cc
+@@ -10,6 +10,8 @@
+  *******************************************************************************/
+ 
+ #include "VeReMiPrintable.h"
++#include "veins/base/phyLayer/PhyToMacControlInfo.h"
++#include "veins/modules/phy/DeciderResult80211.h"
+ 
+ static bool folderCreated = false;
+ static int prevSlice = 0;
+@@ -248,8 +250,16 @@ void VeReMiPrintable::serializeBeacon(BasicSafetyMessage *bsm) {
+     writer.Double(hedc->z);
+     writer.EndArray();
+ 
+-    //writer.Key("RSSI");
+-    //writer.Double(bsm->getRSSI());
++    // TRACE extension: received power and SNR from the Veins 802.11p PHY decider
++    if (bsm->getControlInfo() != nullptr) {
++        DeciderResult* dr = PhyToMacControlInfo::getDeciderResultFromControlInfo(bsm->getControlInfo());
++        if (DeciderResult80211* r = dynamic_cast<DeciderResult80211*>(dr)) {
++            writer.Key("RSSI");
++            writer.Double(r->getRecvPower_dBm());
++            writer.Key("SNR");
++            writer.Double(r->getSnr());
++        }
++    }
+ 
+     writer.EndObject();
+ 
+@@ -270,6 +280,10 @@ void VeReMiPrintable::serializeRawData(veins::Coord*curPosition,
+     writer.Uint(TYPE_GPS);
+     writer.Key("rcvTime");
+     writer.Double(simTime().dbl());
++    if (cbr >= 0) {
++        writer.Key("cbr");
++        writer.Double(cbr);
++    }
+ 
+     writer.Key("pos");
+     writer.StartArray();
+diff --git a/src/veins/modules/application/f2md/mdSupport/VeReMiPrintable.h b/src/veins/modules/application/f2md/mdSupport/VeReMiPrintable.h
+index bfcfe65..30e55d2 100755
+--- a/src/veins/modules/application/f2md/mdSupport/VeReMiPrintable.h
++++ b/src/veins/modules/application/f2md/mdSupport/VeReMiPrintable.h
+@@ -33,6 +33,8 @@ private:
+ public:
+ 
+     std::string traceJSONFile;
++    double cbr = -1; // TRACE extension: own channel busy ratio over the last sample window
++
+     std::string traceGroundTruthJSONFile;
+ 
+     void initVeReMiPrintable(std::string basePath, std::string serial, LAddress::L2Type& realId, int parentId, int attackerType, const std::string curDate,double sliceTime, double sliceStartTime, double simTime);
+diff --git a/src/veins/modules/mac/ieee80211p/Mac1609_4.h b/src/veins/modules/mac/ieee80211p/Mac1609_4.h
+index dd1f122..e578356 100644
+--- a/src/veins/modules/mac/ieee80211p/Mac1609_4.h
++++ b/src/veins/modules/mac/ieee80211p/Mac1609_4.h
+@@ -68,6 +68,9 @@ class DeciderResult80211;
+ class VEINS_API Mac1609_4 : public BaseMacLayer, public DemoBaseApplLayerToMac1609_4Interface {
+ 
+ public:
++    // TRACE extension: cumulative channel-busy time (for channel busy ratio logging)
++    simtime_t getTotalBusyTimeNow() const { return statsTotalBusyTime + (idleChannel ? SIMTIME_ZERO : simTime() - lastBusy); }
++
+     // tell to anybody which is interested when the channel turns busy or idle
+     static const simsignal_t sigChannelBusy;
+     // tell to anybody which is interested when a collision occurred
+diff --git a/src/veins/modules/mobility/traci/TraCIScenarioManagerForker.cc b/src/veins/modules/mobility/traci/TraCIScenarioManagerForker.cc
+index 77a3fd5..5458cbf 100644
+--- a/src/veins/modules/mobility/traci/TraCIScenarioManagerForker.cc
++++ b/src/veins/modules/mobility/traci/TraCIScenarioManagerForker.cc
+@@ -1,3 +1,4 @@
++#include <unistd.h>
+ //
+ // Copyright (C) 2006-2016 Christoph Sommer <christoph.sommer@uibk.ac.at>
+ //
+@@ -87,6 +88,17 @@ void TraCIScenarioManagerForker::initialize(int stage)
+ void TraCIScenarioManagerForker::finish()
+ {
+     TraCIScenarioManager::finish();
++    // TRACE: close TraCI cleanly so that SUMO flushes and closes its output files
++    // (e.g. traffic-light switch logs) before the process is signalled.
++    if (connection) {
++        try {
++            connection->query(TraCIConstants::CMD_CLOSE, TraCIBuffer());
++        }
++        catch (...) {
++        }
++        connection.reset();
++        usleep(1500000);
++    }
+     killServer();
+ }
+ 

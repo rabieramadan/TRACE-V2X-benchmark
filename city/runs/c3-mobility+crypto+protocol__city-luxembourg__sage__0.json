@@ -1,0 +1,25 @@
+{
+ "name": "c3-mobility+crypto+protocol",
+ "protocol": "city:luxembourg",
+ "model": "sage",
+ "seed": 0,
+ "info": {
+  "train_s": 23.8887779712677,
+  "epochs": 20,
+  "infer_us_per_node": 7.5176654115757175,
+  "params": 21953
+ },
+ "test": {
+  "F1": 0.9745184417379287,
+  "precision": 0.9812141241955122,
+  "recall": 0.9679135209334249,
+  "AUROC": 0.9959252847849969,
+  "AUPRC": 0.99694147439331,
+  "TPR@1%FPR": 0.9579615648593,
+  "ECE": 0.012333103491015617,
+  "threshold": 0.5303163123130811,
+  "n": 10809,
+  "pos_rate": 0.5391803127023777
+ },
+ "n_train": 73192
+}

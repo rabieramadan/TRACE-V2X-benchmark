@@ -21,7 +21,7 @@ Moreover, the GNNs see the whole window graph, including the receivers, and are 
 The neural detectors are trained with the Adam optimizer \cite{kingma2015adam} (learning rate $10^{-3}$, weight decay $10^{-5}$), a binary cross-entropy loss weighted by the class ratio, and early stopping on the validation AUPRC (patience 5 epochs for the MLP, 4 for the GNNs, at most 40 and 20 epochs). LightGBM and LightGBM-G use early stopping on the validation AUPRC with a patience of 100 trees. For every detector, the decision threshold $\theta$ is the value that maximizes the F1-score on the validation set, and it is frozen before the test set is scored. The same rule is applied to every model, so that differences in F1-score are not due to a more favorable operating point.
 
 \subsection{Phase 4: Aggregation}
-Every detector is trained with $K = 5$ seeds under $\Pi_{\mathrm{rand}}$, $\Pi_{\mathrm{pseu}}$, $\Pi_{\mathrm{chr}}$, $\Pi_{\mathrm{hour}}$ and on VeReMi NextGen, and with three seeds under each of the six $\Pi_{\mathrm{lofo}}$ protocols. For $\Pi_{\mathrm{rand}}$ and $\Pi_{\mathrm{pseu}}$, the seed also changes the random partition. TRACE stores the validation and test scores of every run and computes all metrics from them, which allows prevalence adjustment, per-attack analysis and the run-level bootstrap with $B = 1000$ to be done without retraining.
+Every detector is trained with $K = 5$ seeds under $\Pi_{\mathrm{rand}}$, $\Pi_{\mathrm{pseu}}$, $\Pi_{\mathrm{chr}}$, $\Pi_{\mathrm{hour}}$ and on VeReMi NextGen, and with three seeds under each of the six $\Pi_{\mathrm{lofo}}$ protocols. For $\Pi_{\mathrm{rand}}$ and $\Pi_{\mathrm{pseu}}$, the seed also changes the random partition. TRACE stores the validation and test scores of every run and computes all metrics from them, which allows prevalence adjustment, per-attack analysis and the run-level bootstrap with $N_{\mathrm{b}} = 1000$ to be done without retraining.
 
 \begin{algorithm}[t]
 \caption{TRACE benchmark procedure}
@@ -41,9 +41,9 @@ Every detector is trained with $K = 5$ seeds under $\Pi_{\mathrm{rand}}$, $\Pi_{
 \EndFor
 \For{each stored score set} \Comment{Phase 4}
   \State Compute F1, AUROC, AUPRC, TPR@1\%FPR at the native share
-  \State Compute $\mathrm{Prec}_\pi$, $\mathrm{F1}_\pi$, $\mathrm{AUPRC}_\pi$, $\mathrm{FA}_h$ for $\pi \in \{0.2, 0.1, 0.05, 0.01\}$
+  \State Compute $\mathrm{Prec}_\pi$, $\mathrm{F1}_\pi$, $\mathrm{AUPRC}_\pi$, $\mathrm{FA}_{\mathrm{vh}}$ for $\pi \in \{0.2, 0.1, 0.05, 0.01\}$
   \State Compute $\mathrm{TPR}_a$ per attack, $\mathrm{TPR}_{\mathrm{macro}}$ and macro AUROC
 \EndFor
-\State Run-level paired bootstrap ($B$ replicates) for selected detector pairs
+\State Run-level paired bootstrap ($N_{\mathrm{b}}$ replicates) for selected detector pairs
 \end{algorithmic}
 \end{algorithm}

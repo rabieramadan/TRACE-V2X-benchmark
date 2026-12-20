@@ -1,0 +1,25 @@
+{
+ "name": "c3-mobility+crypto+protocol",
+ "protocol": "xcity:cologne",
+ "model": "sage",
+ "seed": 1,
+ "info": {
+  "train_s": 190.36461544036865,
+  "epochs": 20,
+  "infer_us_per_node": 9.96742919652701,
+  "params": 21953
+ },
+ "test": {
+  "F1": 0.9558435118752466,
+  "precision": 0.9335623038719083,
+  "recall": 0.9792142897870113,
+  "AUROC": 0.9943483562875776,
+  "AUPRC": 0.995919926239349,
+  "TPR@1%FPR": 0.9390268555522727,
+  "ECE": 0.0357470367133655,
+  "threshold": 0.49126586914062503,
+  "n": 349560,
+  "pos_rate": 0.5518966700995537
+ },
+ "n_train": 466380
+}

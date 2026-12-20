@@ -1,0 +1,42 @@
+{
+  "city": "monaco",
+  "source": "MoST (Codeca and Haerri 2017), github.com/lcodeca/MoSTScenario",
+  "conv_boundary": [
+    0.0,
+    0.0,
+    9975.22,
+    6362.01
+  ],
+  "roi": [
+    3800.0,
+    1167.6700000000003,
+    5300.0,
+    2667.67
+  ],
+  "roi_score": [
+    6,
+    1058
+  ],
+  "n_tls_in_roi": 6,
+  "n_signal_links_in_roi": 71,
+  "building_types": [
+    "building.castle",
+    "building.church",
+    "building.fort",
+    "building.industrial",
+    "building.public",
+    "building.sports_hall",
+    "building.yes"
+  ],
+  "no_radio_vtypes": [
+    "train",
+    "slowbicycle",
+    "avgbicycle",
+    "fastbicycle",
+    "slowpedestrian",
+    "avgpedestrian",
+    "fastpedestrian"
+  ],
+  "step_length": 0.25,
+  "penetration": 0.15
+}
