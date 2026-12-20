@@ -2,7 +2,7 @@
 
 Code, per-run results, multi-city simulation setup and LaTeX source for the paper
 *TRACE: Benchmarking V2X Misbehavior Detectors Under Realistic Attacker Shares, Unseen Attacks and Unseen Cities*
-(R. A. Ramadan, A. Heidari, R. Passerone; submitted to IEEE Transactions on Vehicular Technology). Please do not redistribute before publication.
+(A. Heidari, R. A. Ramadan, A. Alrawahi; submitted to IEEE Transactions on Vehicular Technology). Please do not redistribute before publication.
 
 | Folder | Content |
 |---|---|
