@@ -62,31 +62,4 @@ GraphSAGE & MLP & $+0.49$ {\scriptsize[$+0.07$, $+1.05$]} & $+0.45$ {\scriptsize
 \end{tabular}
 \end{table*}
 
-\begin{table}[t]
-\centering
-\caption{Input variants of the neural detectors: means over the five held-out cities ($\Pi_{\mathrm{city}}$, three seeds) and over the five cities within each city (chronological split; two seeds for the variants, five for all features). Min: worst held-out city. --: not run. LightGBM-G with all features for reference.}
-\label{tab:enh}
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}llccccc@{}}
-\toprule
-& & \multicolumn{3}{c}{Cross-city} & \multicolumn{2}{c}{Within city} \\
-\cmidrule(lr){3-5}\cmidrule(lr){6-7}
-Model & Inputs & F1 & min F1 & TPR@1\% & F1 & TPR@1\% \\
-\midrule
-MLP & all features & 0.959 & 0.898 & 0.783 & 0.984 & 0.976 \\
- & no-radio & 0.961 & 0.926 & 0.934 & -- & -- \\
- & no-level & 0.959 & 0.901 & 0.946 & -- & -- \\
-\addlinespace
-GraphSAGE & all features & 0.960 & 0.895 & 0.787 & 0.983 & 0.973 \\
- & no-radio & 0.969 & 0.955 & 0.953 & 0.976 & 0.960 \\
- & no-level & 0.962 & 0.905 & 0.939 & 0.982 & 0.970 \\
-\addlinespace
-GAT & all features & 0.961 & 0.897 & 0.784 & 0.981 & 0.968 \\
- & no-radio & 0.969 & 0.956 & 0.951 & 0.975 & 0.958 \\
- & no-level & 0.958 & 0.894 & 0.925 & 0.979 & 0.965 \\
-\addlinespace
-LightGBM-G & all features & 0.973 & 0.939 & 0.978 & 0.991 & 0.988 \\
-\bottomrule
-\end{tabular}
-\end{table}
+

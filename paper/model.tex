@@ -70,7 +70,7 @@ A detector is evaluated at a threshold $\theta$ chosen on the validation set. At
 \mathrm{Prec}_{\pi}(\theta) = \frac{\pi\, \mathrm{TPR}(\theta)}{\pi\, \mathrm{TPR}(\theta) + (1-\pi)\, \mathrm{FPR}(\theta)},
 \label{eq:prec}
 \end{equation}
-and the F1-score at $\pi$ is the harmonic mean of $\mathrm{Prec}_{\pi}(\theta)$ and $\mathrm{TPR}(\theta)$. The area under the precision-recall curve at $\pi$ (AUPRC$_\pi$) is computed with sample weights $\pi/\hat{\pi}$ for malicious and $(1-\pi)/(1-\hat{\pi})$ for benign node-windows, where $\hat{\pi}$ is the share in the test set. Two thresholds are reported: the one chosen at the native share, which is what a published model would carry, and one re-tuned on the re-weighted validation set, which is the best an operator could do with knowledge of $\pi$. The alarm load on an operator is expressed as
+and the F1-score at $\pi$ is the harmonic mean of $\mathrm{Prec}_{\pi}(\theta)$ and $\mathrm{TPR}(\theta)$. The area under the precision-recall curve at $\pi$ ($\mathrm{AUPRC}_{\pi}$) is computed with sample weights $\pi/\hat{\pi}$ for malicious and $(1-\pi)/(1-\hat{\pi})$ for benign node-windows, where $\hat{\pi}$ is the share in the test set. Two thresholds are reported: the one chosen at the native share, which is what a published model would carry, and one re-tuned on the re-weighted validation set, which is the best an operator could do with knowledge of $\pi$. The alarm load on an operator is expressed as
 \begin{equation}
 \mathrm{FA}_{\mathrm{vh}}(\theta) = \mathrm{FPR}(\theta) \cdot \frac{3600}{\Delta},
 \label{eq:fa}

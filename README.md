@@ -1,7 +1,7 @@
 # TRACE: a leakage-aware benchmark for V2X misbehavior detection
 
 Code, per-run results, multi-city simulation setup and LaTeX source for the paper
-*Do We Need Deep Models for V2X Misbehavior Detection? A Leakage-Aware Benchmark of Tree Ensembles and Graph Neural Networks*
+*TRACE: Benchmarking V2X Misbehavior Detectors Under Realistic Attacker Shares, Unseen Attacks and Unseen Cities*
 (R. A. Ramadan, A. Heidari, R. Passerone; submitted to IEEE Transactions on Vehicular Technology). Please do not redistribute before publication.
 
 | Folder | Content |
@@ -10,7 +10,7 @@ Code, per-run results, multi-city simulation setup and LaTeX source for the pape
 | `code/runs/`, `code/results/` | per-run JSON results; `tables.md` and `summary.json` used in the paper |
 | `city/` | TRACE on the five simulated cities: `code/city_bench.py` (city, cross-city and pooled protocols, input variants), `analyze_city.py`, `make_city_tex.py`, job lists and run scripts; `runs/` per-run JSON; `results/` tables and summary |
 | `simulations/` | Simulation setup as run: OMNeT++ scenario files and per-city configuration (`trace_scenarios/`), build and run tools (`tools/`), and `veins-f2md-trace.patch` (RSSI/SNR/CBR logging). SUMO 1.18.0, OMNeT++ 5.6.2, Veins 5.0 (veins-f2md 340e3cb), F2MD e8ac8c5 |
-| `paper/` | Overleaf project (`main.tex`, section files, `references.bib`, `IEEEtran.cls`, figures) and the compiled PDF |
+| `paper/` | Overleaf project (`main.tex`, section files, `references.bib`, `IEEEtran.cls`, figures, `supplement.tex`), the compiled paper and the compiled Supplementary Material |
 | `data/` | `download_data.sh`: where to get the inputs and a layout check. No data is stored in git |
 
 ## Data
